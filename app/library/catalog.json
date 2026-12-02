@@ -131,5 +131,12 @@
     "lang": "ru",
     "title": "Настоящая угроза ИИ: комфортная бесполезность",
     "art": "/reading/comfortable-obsolescence.webp"
+  },
+  {
+    "slug": "segue-and-pass",
+    "section": "essays",
+    "lang": "en",
+    "title": "Segue and Pass: How AI Brings Back the Wandering Mind",
+    "art": "/reading/segue-and-pass.webp"
   }
 ]
