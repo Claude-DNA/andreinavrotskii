@@ -42,10 +42,10 @@ export default function Navigation({ russian }: { russian: boolean }) {
           {links.map((link) => (
             <li key={link.href}>
               <a
-                href={russian && link.href === "/essays" ? "https://andreinavrotskii.com/essays" : link.href}
+                href={link.href}
                 className="text-sm text-warm-200/70 hover:text-gold-400 transition-colors"
               >
-                {russian ? (link.href === "/essays" ? "Эссе (EN)" : link.ru) : link.label}
+                {russian ? link.ru : link.label}
               </a>
             </li>
           ))}
@@ -88,11 +88,11 @@ export default function Navigation({ russian }: { russian: boolean }) {
             {links.map((link) => (
               <li key={link.href}>
                 <a
-                  href={russian && link.href === "/essays" ? "https://andreinavrotskii.com/essays" : link.href}
+                  href={link.href}
                   onClick={() => setMobileOpen(false)}
                   className="block text-warm-200/70 hover:text-gold-400 transition-colors"
                 >
-                  {russian ? (link.href === "/essays" ? "Эссе (EN)" : link.ru) : link.label}
+                  {russian ? link.ru : link.label}
                 </a>
               </li>
             ))}

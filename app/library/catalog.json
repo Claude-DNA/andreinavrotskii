@@ -1,0 +1,135 @@
+[
+  {
+    "slug": "babai",
+    "section": "writing",
+    "lang": "ru",
+    "title": "Бабай",
+    "art": ""
+  },
+  {
+    "slug": "brilliantovaya-svadba",
+    "section": "writing",
+    "lang": "ru",
+    "title": "Бриллиантовая свадьба",
+    "art": "/reading/brilliantovaya-svadba.webp"
+  },
+  {
+    "slug": "vse-zhivoe",
+    "section": "writing",
+    "lang": "ru",
+    "title": "Все живое",
+    "art": ""
+  },
+  {
+    "slug": "kapel",
+    "section": "writing",
+    "lang": "ru",
+    "title": "Капель",
+    "art": ""
+  },
+  {
+    "slug": "mechtatel",
+    "section": "writing",
+    "lang": "ru",
+    "title": "Мечтатель",
+    "art": "/reading/mechtatel.webp"
+  },
+  {
+    "slug": "odinokiy-dub",
+    "section": "writing",
+    "lang": "ru",
+    "title": "Одинокий дуб",
+    "art": "/reading/odinokiy-dub.webp"
+  },
+  {
+    "slug": "posledniy-den",
+    "section": "writing",
+    "lang": "ru",
+    "title": "Последний день",
+    "art": "/reading/posledniy-den.webp"
+  },
+  {
+    "slug": "buket-tsvetov",
+    "section": "writing",
+    "lang": "ru",
+    "title": "Букет цветов с далекой планеты",
+    "art": ""
+  },
+  {
+    "slug": "zerkalny-koridor",
+    "section": "writing",
+    "lang": "ru",
+    "title": "Зеркальный коридор (замысел)",
+    "art": ""
+  },
+  {
+    "slug": "sey-ot-nashego-roda",
+    "section": "writing",
+    "lang": "ru",
+    "title": "Сей от нашего рода есть…",
+    "art": "/reading/sey-ot-nashego-roda.webp"
+  },
+  {
+    "slug": "recursive-humanity",
+    "section": "essays",
+    "lang": "en",
+    "title": "Recursive Humanity: The Other Side of AI Alignment",
+    "art": "/reading/recursive-humanity.webp"
+  },
+  {
+    "slug": "recursive-humanity",
+    "section": "essays",
+    "lang": "ru",
+    "title": "Рекурсивное человечество: обратная сторона проблемы согласования",
+    "art": "/reading/recursive-humanity.webp"
+  },
+  {
+    "slug": "369",
+    "section": "essays",
+    "lang": "en",
+    "title": "The 369 Architecture for Peace Treaty Agreement",
+    "art": "/reading/369.webp"
+  },
+  {
+    "slug": "369",
+    "section": "essays",
+    "lang": "ru",
+    "title": "Архитектура мирного договора “369”",
+    "art": "/reading/369.webp"
+  },
+  {
+    "slug": "peace-treaty-architecture",
+    "section": "essays",
+    "lang": "en",
+    "title": "Peace Treaty Architecture (PTA) as an Alternative to AI Alignment",
+    "art": "/reading/peace-treaty-architecture.webp"
+  },
+  {
+    "slug": "peace-treaty-architecture",
+    "section": "essays",
+    "lang": "ru",
+    "title": "Архитектура мирного договора (PTA) как альтернатива согласованию ИИ",
+    "art": "/reading/peace-treaty-architecture.webp"
+  },
+  {
+    "slug": "the-inequality-we-might-want",
+    "section": "essays",
+    "lang": "en",
+    "title": "The Inequality We Might Want: Merit-Based Redistribution for the AI Transition",
+    "art": "/reading/the-inequality-we-might-want.webp"
+  },
+  {
+    "slug": "the-inequality-we-might-want",
+    "section": "essays",
+    "lang": "ru",
+    "title": "Неравенство, которое нам может пригодиться: распределение благ на основе достижений",
+    "art": "/reading/the-inequality-we-might-want.webp"
+  },
+  {
+    "slug": "comfortable-obsolescence",
+    "section": "essays",
+    "lang": "ru",
+    "title": "Настоящая угроза ИИ: комфортная бесполезность",
+    "art": "/reading/comfortable-obsolescence.webp"
+  }
+]

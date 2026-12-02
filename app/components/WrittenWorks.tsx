@@ -1,3 +1,5 @@
+import works from "../library/catalog.json";
+
 export default function WrittenWorks({ russian }: { russian: boolean }) {
   return (
     <section id="writing" className="py-24 md:py-32">
@@ -27,6 +29,14 @@ export default function WrittenWorks({ russian }: { russian: boolean }) {
               <h3 className="font-serif text-2xl text-warm-50 underline decoration-gold-500/50 underline-offset-4 group-hover:text-gold-400">Peculiarities of Planetary Conquest</h3>
               <p className="mt-2 text-warm-200/70 leading-relaxed">At dawn, a stranger appears in the doorway of a ruined office. After the Free Will broadcasts, Kostya thinks he knows exactly who she is.</p>
             </a>
+          )}
+
+          {russian && (
+            <div className="grid gap-4 sm:grid-cols-2">
+              {works.filter(work => work.section === "writing" && work.lang === "ru").map(work => (
+                <a key={work.slug} href={"/writing/" + work.slug} className="rounded-lg border border-charcoal-600/50 p-4 font-serif text-xl text-warm-50 hover:text-gold-400">{work.title}</a>
+              ))}
+            </div>
           )}
 
           {/* The Path of People */}
