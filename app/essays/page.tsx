@@ -40,6 +40,8 @@ const originals = [
     "slug": "peace-treaty-architecture"
   }
 ];
+const essayOrder = ["comfortable-obsolescence", "peace-treaty-architecture", "the-inequality-we-might-want", "369", "recursive-humanity"];
+
 export async function generateMetadata(): Promise<Metadata> {
   const ru = await isRussianSite();
   return { title: ru ? "Эссе — Андрей Навроцкий" : "Essays — Andrei Navrotskii", alternates: { canonical: (ru ? russianUrl : englishUrl) + "/essays" } };
@@ -47,11 +49,20 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Essays() {
   const ru = await isRussianSite();
   const local = catalog.filter(w => w.section === "essays" && w.lang === (ru ? "ru" : "en"));
+  const available = new Set(local.map(w => w.slug));
+  if (!ru) originals.forEach(e => available.add(e.slug));
+  const ordered = [...new Set([...essayOrder, ...available])].filter(slug => available.has(slug));
   return <main className="mx-auto max-w-3xl px-6 py-16">
     <a href="/#essays" className="text-gold-400">{ru ? "← На главную" : "← Home"}</a>
     <h1 className="mt-10 mb-8 font-serif text-5xl">{ru ? "Эссе" : "Essays"}</h1>
-    {local.map(w => {
-      const original = originals.find(e => e.slug === w.slug);
+    {ordered.map(slug => {
+      const w = local.find(work => work.slug === slug);
+      const original = originals.find(e => e.slug === slug);
+      if (!w && original) return <article className="border-t border-charcoal-600/50 py-6" key={slug}>
+        <h2 className="font-serif text-2xl">{original.title}</h2><p className="my-3 text-warm-200/80">{original.summary}</p>
+        <a className="text-gold-400" href={original.url}>Read on the EA Forum ↗</a>
+      </article>;
+      if (!w) return null;
       return <article className="border-t border-charcoal-600/50 py-6" key={w.slug}>
         <h2 className="font-serif text-2xl"><a className="hover:text-gold-400" href={"/essays/" + w.slug}>{w.title}</a></h2>
         {!ru && original && <p className="mt-3 text-warm-200/80">{original.summary}</p>}
@@ -59,10 +70,6 @@ export default async function Essays() {
         {!ru && original && <a className="ml-6 text-gold-400" href={original.url}>EA Forum ↗</a>}
       </article>;
     })}
-    {!ru && originals.filter(e => !local.some(w => w.slug === e.slug)).map(e => <article className="border-t border-charcoal-600/50 py-6" key={e.slug}>
-      <h2 className="font-serif text-2xl">{e.title}</h2><p className="my-3 text-warm-200/80">{e.summary}</p>
-      <a className="text-gold-400" href={e.url}>Read on the EA Forum ↗</a>
-    </article>)}
     {!ru && <a className="text-gold-400" href="/projects/claude-dna">Explore Claude DNA →</a>}
   </main>;
 }
