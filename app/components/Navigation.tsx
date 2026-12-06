@@ -7,6 +7,7 @@ const links = [
   { href: "#projects", label: "Projects", ru: "Проекты" },
   { href: "#writing", label: "Writing", ru: "Книги и сценарии" },
   { href: "/essays", label: "Essays", ru: "Эссе" },
+  { href: "/learn", label: "Learn", ru: "Статьи" },
   { href: "#philosophy", label: "Philosophy", ru: "Принципы" },
   { href: "#contact", label: "Contact", ru: "Контакты" },
 ];
@@ -38,7 +39,7 @@ export default function Navigation({ russian }: { russian: boolean }) {
         </a>
 
         {/* Desktop */}
-        <ul className="hidden md:flex items-center gap-8">
+        <ul className="hidden md:flex items-center gap-4 lg:gap-8">
           {links.map((link) => (
             <li key={link.href}>
               <a

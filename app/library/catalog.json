@@ -56,13 +56,6 @@
     "art": ""
   },
   {
-    "slug": "zerkalny-koridor",
-    "section": "writing",
-    "lang": "ru",
-    "title": "Зеркальный коридор (замысел)",
-    "art": ""
-  },
-  {
     "slug": "sey-ot-nashego-roda",
     "section": "writing",
     "lang": "ru",
@@ -138,5 +131,21 @@
     "lang": "en",
     "title": "Segue and Pass: How AI Brings Back the Wandering Mind",
     "art": "/reading/segue-and-pass.webp"
+  },
+  {
+    "slug": "how-language-models-work",
+    "section": "learn",
+    "lang": "en",
+    "title": "How Artificial Intelligence Works and What Even Its Creators Don't Understand",
+    "art": "/reading/child-in-the-library.webp",
+    "playlist": "https://youtube.com/playlist?list=PLSO4ryZtCcXg&si=v5sqHjx3xW3ZBKQm"
+  },
+  {
+    "slug": "how-language-models-work",
+    "section": "learn",
+    "lang": "ru",
+    "title": "Как работает искусственный интеллект и чего не понимают даже его создатели",
+    "art": "/reading/child-in-the-library.webp",
+    "playlist": "https://youtube.com/playlist?list=PLSO4ryZtCcXg&si=v5sqHjx3xW3ZBKQm"
   }
 ]
