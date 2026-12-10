@@ -7,15 +7,17 @@ import { isRussianSite, englishUrl, russianUrl } from "../site-language";
 
 export type Query = Promise<Record<string,string | string[] | undefined>>;
 
-export function Card({w,ru,art=true}:{w:Entry;ru:boolean;art?:boolean}) {
+export function Card({w,ru,art=true,kicker}:{w:Entry;ru:boolean;art?:boolean;kicker?:string}) {
   const foreign = w.lang !== (ru ? "ru" : "en");
   const external = w.href.startsWith("https:");
   const prefix = foreign && !external ? (ru ? englishUrl : russianUrl) : "";
   return <article className="entry">
     <a className="block" href={prefix + w.href} hrefLang={w.lang}>
       {art && w.art && <img loading="lazy" src={w.art} alt="" />}
+      {kicker ? <small>{kicker}</small> : <>
       {w.section!=="projects" && <small>{w.lang==="ru" ? (ru?"На русском":"In Russian") : (ru?"На английском":"In English")}</small>}
       {w.section==="projects" && <small>{w.status==="active" ? (ru?"Работает":"Live") : (ru?"В разработке":"In development")}</small>}
+      </>}
       <h3 lang={w.lang}>{w.title}{external && " ↗"}</h3>
       {w.summary && <p lang={w.lang}>{w.summary}</p>}
     </a>

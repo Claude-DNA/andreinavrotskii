@@ -33,7 +33,7 @@ export default function About({ russian }: { russian: boolean }) {
             <div className="absolute inset-0 rounded-full bg-gold-500/20 blur-2xl" />
             <div className="relative w-44 h-44 md:w-56 md:h-56 rounded-full overflow-hidden border border-gold-500/30 ring-1 ring-gold-500/10">
               <img
-                src="/Images/portrait-smile-800.jpg"
+                src="/Images/portrait-centered-800.jpg"
                 alt={russian ? "Андрей Навроцкий" : "Andrei Navrotskii"}
                 className="w-full h-full object-cover"
                 loading="lazy"

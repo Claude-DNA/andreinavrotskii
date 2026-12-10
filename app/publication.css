@@ -1,5 +1,5 @@
 html { scroll-padding-top: 6rem; }
-body { --ink:#f7f1e6; --gold:#e4bc75; --line:#ffffff24; --muted:#bdb9b4; }
+body { --ink:#f7f1e6; --gold:#e4bc75; --line:#ffffff24; --muted:#bdb9b4; --ext:#7cc6d1; }
 .mast { position:sticky; top:0; z-index:50; background:#111117f7; border-bottom:1px solid var(--line); }
 .bar,.menu,.groupNav { display:flex; align-items:center; }
 .bar { max-width:66rem; margin:auto; padding:0 1.5rem; min-height:4.5rem; justify-content:space-between; gap:1.5rem; }
@@ -67,3 +67,10 @@ body { --ink:#f7f1e6; --gold:#e4bc75; --line:#ffffff24; --muted:#bdb9b4; }
   .doors .headline { font-size:1.22rem; }
   .folio { padding-inline:1.15rem; }
 }
+
+/* External links (anything that leaves andreinavrotskii.com) are highlighted in teal */
+a[href^="http"]:not([href*="andreinavrotskii.com"]) { color:var(--ext); }
+a[href^="http"]:not([href*="andreinavrotskii.com"]):hover { color:var(--ext); text-decoration:underline; text-underline-offset:3px; }
+.entry a.block[href^="http"]:not([href*="andreinavrotskii.com"]) { color:inherit; }
+.entry a.block[href^="http"]:not([href*="andreinavrotskii.com"]) h3 { color:var(--ext); }
+.entry a.block[href^="http"]:not([href*="andreinavrotskii.com"]) p { color:var(--muted); }
