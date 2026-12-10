@@ -52,7 +52,7 @@ export function catalog(ru:boolean):Entry[] {
   const cards = projects.map(p => ({
     slug:p.slug, section:"projects", lang, title:ru ? p.titleRu ?? p.title : p.title,
     summary:ru ? p.summaryRu ?? p.summary : p.summary, href:"/projects/" + p.slug,
-    art:p.slug === "contextube" ? "/projects/shared-context.webp" : "",
+    art:p.cover?.src ?? "",
     category:p.slug === "per-aspera" ? "screenplays" : p.slug === "science-fiction-trilogy" ? "novels" : "tools",
     status:p.url ? "active" : "development", date:null, order:0
   }));

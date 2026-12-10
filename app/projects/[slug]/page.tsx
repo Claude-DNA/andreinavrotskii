@@ -26,8 +26,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const description = ru ? p.summaryRu ?? p.summary : p.summary;
   return {
     title, description, alternates: { canonical: url },
-    openGraph: { title, description, url, type: "article" },
-    twitter: { card: "summary", title, description },
+    openGraph: { title, description, url, type: "article", images: p.cover ? [p.cover.src] : [] },
+    twitter: { card: p.cover ? "summary_large_image" : "summary", title, description },
   };
 }
 
@@ -43,8 +43,8 @@ export default async function ProjectPage(props: Props) {
     <main className="max-w-3xl mx-auto px-6 py-12 md:py-20">
       <a href="/projects" className="text-gold-400 hover:underline">{t("← All projects", "← Все проекты")}</a>
       <article lang={local ? "ru" : "en"} className="mt-12">
-        {p.slug === "contextube" && (
-          <Image src="/projects/shared-context.webp" alt={t("A manuscript unfolds into luminous layers of connected ideas.", "Рукопись раскрывается светящимися слоями связанных идей.")} width={1280} height={720} sizes="(max-width: 768px) 100vw, 720px" priority className="mb-8 w-full aspect-[2.6/1] object-cover rounded-lg" />
+        {p.cover && (
+          <Image src={p.cover.src} alt={ru ? p.cover.altRu : p.cover.alt} width={1600} height={900} sizes="(max-width: 768px) 100vw, 720px" priority className="mb-8 w-full h-auto rounded-lg" />
         )}
         <h1 className="font-serif text-4xl md:text-6xl text-warm-50 leading-tight">{title}</h1>
         <p className="mt-6 text-xl leading-relaxed text-warm-200">{description}</p>

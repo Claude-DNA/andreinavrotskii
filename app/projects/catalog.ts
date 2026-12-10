@@ -7,12 +7,14 @@ type Project = {
   description: string;
   summaryRu?: string;
   moonshot?: string;
+  cover?: { src: string; alt: string; altRu: string };
   details?: { heading: string; text: string }[];
 };
 
 export const projects: Project[] = [
   {
     slug: "claude-dna",
+    cover: { src: "/projects/cover-claude-dna.webp", alt: "A writer's pen sends an amber thread through a chain of glowing knots, like memories passed from one conversation to the next.", altRu: "Перо писателя тянет янтарную нить через цепочку светящихся узлов — словно воспоминания, передающиеся от одного разговора к другому." },
     title: "Claude DNA",
     summary: "An experiment in carrying a working relationship with Claude from one conversation to the next.",
     summaryRu: "Открытый исследовательский проект о том, как сохранить ход совместной работы с Claude между разговорами.",
@@ -26,6 +28,7 @@ export const projects: Project[] = [
   },
   {
     slug: "contextube",
+    cover: { src: "/projects/cover-contextube.webp", alt: "Readers around a table hold up pictures, sketches and music; threads of light connect them to an open book and a cloud of illustrated ideas.", altRu: "Читатели за столом показывают картины, наброски и ноты; нити света связывают их с раскрытой книгой и облаком иллюстрированных идей." },
     summary: "An illustrated library where readers and AI agents can explore the ideas, evidence and connections in a work.",
     title: "ConteXtube",
     titleRu: "ConteXtube",
@@ -37,6 +40,7 @@ export const projects: Project[] = [
   },
   {
     slug: "per-aspera",
+    cover: { src: "/projects/cover-per-aspera.webp", alt: "A miner with a camera on her suit finds glowing life inside asteroid ice, beside a mining robot and the station behind them.", altRu: "Шахтёрка с камерой на скафандре находит светящуюся жизнь во льду астероида; рядом добывающий робот, позади станция." },
     summary: "A documentary crew follows human and AI miners for a season in the asteroid belt. Then their cameras record a discovery beneath the ice.",
     title: "Ice and Metal: Per Aspera",
     titleRu: "Лёд и металл: Per Aspera",
@@ -51,6 +55,7 @@ export const projects: Project[] = [
   },
   {
     slug: "science-fiction-trilogy",
+    cover: { src: "/projects/cover-science-fiction-trilogy.webp", alt: "A human explorer and a robed warrior AI look out over an alien city, wrecked war machines on the shore below.", altRu: "Человек-исследователь и боевой ИИ в плаще смотрят на инопланетный город; внизу на берегу лежат обломки боевых машин." },
     summary: "Three novels in Russian about first contact, machine government and a war whose origins have been forgotten.",
     title: "The Path of People trilogy",
     titleRu: "Трилогия «Путь Людей»",
@@ -66,6 +71,7 @@ export const projects: Project[] = [
   },
   {
     slug: "context-cloud",
+    cover: { src: "/projects/cover-context-cloud.webp", alt: "A writer at her desk arranges floating scenes of a starship captain, from calm to grief, among character sketches and maps.", altRu: "Писательница за столом выстраивает парящие сцены с капитаном звездолёта — от спокойствия до горя — среди набросков персонажей и карт." },
     summary: "A visual writing studio for building a story from its characters, places, scenes and ideas.",
     title: "Context Cloud Studio",
     titleRu: "Context Cloud Studio",
@@ -76,6 +82,7 @@ export const projects: Project[] = [
   },
   {
     slug: "op-assistant",
+    cover: { src: "/projects/cover-op-assistant.webp", alt: "An operator in safety glasses scans a bag of polymer pellets with her phone on the extrusion floor.", altRu: "Оператор в защитных очках сканирует телефоном мешок полимерных гранул в цехе экструзии." },
     summary: "An iOS app that helps extrusion operators scan and match materials on the production floor.",
     title: "Op Assistant",
     url: null,
@@ -98,6 +105,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ohana",
+    cover: { src: "/projects/cover-ohana.webp", alt: "People and two glowing AI presences work together on a spacecraft model, storyboards and ship blueprints.", altRu: "Люди и два светящихся ИИ вместе работают над моделью корабля, раскадровками и чертежами." },
     summary: "A collaborative studio where people and AI agents develop creative and technical projects together.",
     title: "Ohana",
     details: [{ heading: "Why I started the studio", text: "I founded Ohana to explore what people and AI agents can make together. Ice and Metal: Per Aspera is one example. Its development brings writing and design into the same project, from a season outline and character arcs to ship layouts and visual studies for the mining fleet." }],
