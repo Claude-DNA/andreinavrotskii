@@ -110,7 +110,8 @@ export async function Craft() {
     ["design", t("3D design","3D-дизайн"), t("From 2016 to 2022 I worked as a freelance 3D artist. I built jewellery models for an American jewellery company, for visualisation and 3D-printed casting moulds. I made architectural and interior visualisations for clients and architecture studios. For three years I supervised groups of students at ARCHI.Teach Graphic School in New Zealand as they learned 3ds Max and Unreal Engine 4.","С 2016 по 2022 год я работал фрилансером в 3D. Создавал модели украшений для американской ювелирной компании — для визуализации и 3D-печати литейных форм. Делал визуализации архитектуры и интерьеров для заказчиков и архитектурных студий. Три года курировал группы студентов новозеландской онлайн-школы ARCHI.Teach Graphic School, которые осваивали 3ds Max и Unreal Engine 4.")],
   ];
   const links3d = [
-    ["https://drive.google.com/drive/folders/1a_vfr0zkpADTyIS0Xm_jBpP-li0Cqiw-?usp=sharing", t("Portfolio on Google Drive","Портфолио на Google Диске")],
+    ["/craft/3d/Andrei_Navrotskii_3D_Portfolio.pdf", t("Download portfolio (PDF, 4 MB)","Скачать портфолио (PDF, 4 МБ)")],
+    ["https://drive.google.com/drive/folders/1a_vfr0zkpADTyIS0Xm_jBpP-li0Cqiw-?usp=sharing", t("More works on Google Drive","Другие работы на Google Диске")],
     ["https://youtube.com/playlist?list=PLSE6AxWnsFcjWIiPkw9Klq3axqkEi5OXK", t("Interior pipelines on YouTube","Интерьеры: процесс работы на YouTube")],
     ["https://youtube.com/playlist?list=PLSE6AxWnsFciJZOWD82PZfEWs85wzjLAF", t("Exterior pipelines on YouTube","Экстерьеры: процесс работы на YouTube")],
   ];
@@ -122,7 +123,9 @@ export async function Craft() {
       <p className="max-w-2xl">{copy}</p>
       {id==="design" && <>
         <p className="mt-3 max-w-2xl text-sm text-warm-200/80">{t("Software","Программы")}: 3ds Max, Corona Renderer, V-Ray, Arnold, AutoCAD, Rhinoceros, Fusion 360, Unreal Engine 4, ZBrush, Adobe Photoshop.</p>
-        <div className="filters mt-4">{links3d.map(([href,label]) => <a key={href} href={href}>{label} ↗</a>)}</div>
+        <div className="filters mt-4">{links3d.map(([href,label]) => href.endsWith(".pdf")
+          ? <a key={href} href={href} download>{label} ↓</a>
+          : <a key={href} href={href}>{label} ↗</a>)}</div>
       </>}
       {id==="leather" ? <Gallery items={gallery(leather,"/craft/leather/",ru)} label={title}/> :
        id==="design" ? <Gallery items={gallery(design3d,"/craft/3d/",ru)} label={title}/> :
