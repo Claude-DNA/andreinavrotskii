@@ -4,140 +4,180 @@
     "section": "writing",
     "lang": "ru",
     "title": "Бабай",
-    "art": ""
+    "art": "",
+    "date": null,
+    "order": 0
   },
   {
     "slug": "brilliantovaya-svadba",
     "section": "writing",
     "lang": "ru",
     "title": "Бриллиантовая свадьба",
-    "art": "/reading/brilliantovaya-svadba.webp"
+    "art": "/reading/brilliantovaya-svadba.webp",
+    "date": null,
+    "order": 0
   },
   {
     "slug": "vse-zhivoe",
     "section": "writing",
     "lang": "ru",
     "title": "Все живое",
-    "art": ""
+    "art": "",
+    "date": null,
+    "order": 0
   },
   {
     "slug": "kapel",
     "section": "writing",
     "lang": "ru",
     "title": "Капель",
-    "art": ""
+    "art": "",
+    "date": null,
+    "order": 0
   },
   {
     "slug": "mechtatel",
     "section": "writing",
     "lang": "ru",
     "title": "Мечтатель",
-    "art": "/reading/mechtatel.webp"
+    "art": "/reading/mechtatel.webp",
+    "date": null,
+    "order": 0
   },
   {
     "slug": "odinokiy-dub",
     "section": "writing",
     "lang": "ru",
     "title": "Одинокий дуб",
-    "art": "/reading/odinokiy-dub.webp"
+    "art": "/reading/odinokiy-dub.webp",
+    "date": null,
+    "order": 0
   },
   {
     "slug": "posledniy-den",
     "section": "writing",
     "lang": "ru",
     "title": "Последний день",
-    "art": "/reading/posledniy-den.webp"
+    "art": "/reading/posledniy-den.webp",
+    "date": null,
+    "order": 0
   },
   {
     "slug": "buket-tsvetov",
     "section": "writing",
     "lang": "ru",
     "title": "Букет цветов с далекой планеты",
-    "art": ""
+    "art": "",
+    "date": null,
+    "order": 0
   },
   {
     "slug": "sey-ot-nashego-roda",
     "section": "writing",
     "lang": "ru",
     "title": "Сей от нашего рода есть…",
-    "art": "/reading/sey-ot-nashego-roda.webp"
+    "art": "/reading/sey-ot-nashego-roda.webp",
+    "date": null,
+    "order": 0
   },
   {
     "slug": "zerkalny-koridor",
     "section": "writing",
     "lang": "ru",
     "title": "Конкурс научных проектов",
-    "art": ""
+    "art": "",
+    "date": null,
+    "order": 0
   },
   {
     "slug": "recursive-humanity",
     "section": "essays",
     "lang": "en",
     "title": "Recursive Humanity: The Other Side of AI Alignment",
-    "art": "/reading/recursive-humanity.webp"
+    "art": "/reading/recursive-humanity.webp",
+    "date": null,
+    "order": 5
   },
   {
     "slug": "recursive-humanity",
     "section": "essays",
     "lang": "ru",
     "title": "Рекурсивное человечество: обратная сторона проблемы согласования",
-    "art": "/reading/recursive-humanity.webp"
+    "art": "/reading/recursive-humanity.webp",
+    "date": null,
+    "order": 5
   },
   {
     "slug": "369",
     "section": "essays",
     "lang": "en",
     "title": "The 369 Architecture for Peace Treaty Agreement",
-    "art": "/reading/369.webp"
+    "art": "/reading/369.webp",
+    "date": null,
+    "order": 4
   },
   {
     "slug": "369",
     "section": "essays",
     "lang": "ru",
     "title": "Архитектура мирного договора “369”",
-    "art": "/reading/369.webp"
+    "art": "/reading/369.webp",
+    "date": null,
+    "order": 4
   },
   {
     "slug": "peace-treaty-architecture",
     "section": "essays",
     "lang": "en",
     "title": "Peace Treaty Architecture (PTA) as an Alternative to AI Alignment",
-    "art": "/reading/peace-treaty-architecture.webp"
+    "art": "/reading/peace-treaty-architecture.webp",
+    "date": null,
+    "order": 2
   },
   {
     "slug": "peace-treaty-architecture",
     "section": "essays",
     "lang": "ru",
     "title": "Архитектура мирного договора (PTA) как альтернатива согласованию ИИ",
-    "art": "/reading/peace-treaty-architecture.webp"
+    "art": "/reading/peace-treaty-architecture.webp",
+    "date": null,
+    "order": 2
   },
   {
     "slug": "the-inequality-we-might-want",
     "section": "essays",
     "lang": "en",
     "title": "The Inequality We Might Want: Merit-Based Redistribution for the AI Transition",
-    "art": "/reading/the-inequality-we-might-want.webp"
+    "art": "/reading/the-inequality-we-might-want.webp",
+    "date": null,
+    "order": 3
   },
   {
     "slug": "the-inequality-we-might-want",
     "section": "essays",
     "lang": "ru",
     "title": "Неравенство, которое нам может пригодиться: распределение благ на основе достижений",
-    "art": "/reading/the-inequality-we-might-want.webp"
+    "art": "/reading/the-inequality-we-might-want.webp",
+    "date": null,
+    "order": 3
   },
   {
     "slug": "comfortable-obsolescence",
     "section": "essays",
     "lang": "ru",
     "title": "Настоящая угроза ИИ: комфортная бесполезность",
-    "art": "/reading/comfortable-obsolescence.webp"
+    "art": "/reading/comfortable-obsolescence.webp",
+    "date": null,
+    "order": 1
   },
   {
     "slug": "segue-and-pass",
     "section": "essays",
     "lang": "en",
     "title": "Segue and Pass: How AI Brings Back the Wandering Mind",
-    "art": "/reading/segue-and-pass.webp"
+    "art": "/reading/segue-and-pass.webp",
+    "date": null,
+    "order": 6
   },
   {
     "slug": "how-language-models-work",
@@ -145,7 +185,9 @@
     "lang": "en",
     "title": "How Artificial Intelligence Works and What Even Its Creators Don't Understand",
     "art": "/reading/child-in-the-library.webp",
-    "playlist": "https://youtube.com/playlist?list=PLSO4ryZtCcXg&si=v5sqHjx3xW3ZBKQm"
+    "playlist": "https://youtube.com/playlist?list=PLSO4ryZtCcXg&si=v5sqHjx3xW3ZBKQm",
+    "date": "2026-12-06",
+    "order": 0
   },
   {
     "slug": "how-language-models-work",
@@ -153,7 +195,9 @@
     "lang": "ru",
     "title": "Как работает искусственный интеллект и чего не понимают даже его создатели",
     "art": "/reading/child-in-the-library.webp",
-    "playlist": "https://youtube.com/playlist?list=PLSO4ryZtCcXg&si=v5sqHjx3xW3ZBKQm"
+    "playlist": "https://youtube.com/playlist?list=PLSO4ryZtCcXg&si=v5sqHjx3xW3ZBKQm",
+    "date": "2026-12-06",
+    "order": 0
   },
   {
     "slug": "another-day-at-the-office",
@@ -161,7 +205,9 @@
     "lang": "en",
     "title": "Another Day at the Office",
     "art": "/reading/another-day-at-the-office.webp",
-    "series": "moon"
+    "series": "moon",
+    "date": "2026-12-10",
+    "order": 1
   },
   {
     "slug": "another-day-at-the-office",
@@ -169,7 +215,9 @@
     "lang": "ru",
     "title": "Очередной день в офисе",
     "art": "/reading/another-day-at-the-office.webp",
-    "series": "moon"
+    "series": "moon",
+    "date": "2026-12-10",
+    "order": 1
   },
   {
     "slug": "martians",
@@ -177,7 +225,9 @@
     "lang": "en",
     "title": "Martians",
     "art": "/reading/martians.webp",
-    "series": "moon"
+    "series": "moon",
+    "date": "2026-12-10",
+    "order": 2
   },
   {
     "slug": "martians",
@@ -185,7 +235,9 @@
     "lang": "ru",
     "title": "Марсиане",
     "art": "/reading/martians.webp",
-    "series": "moon"
+    "series": "moon",
+    "date": "2026-12-10",
+    "order": 2
   },
   {
     "slug": "the-launch",
@@ -193,7 +245,9 @@
     "lang": "en",
     "title": "The Launch",
     "art": "/reading/the-launch.webp",
-    "series": "moon"
+    "series": "moon",
+    "date": "2026-12-10",
+    "order": 3
   },
   {
     "slug": "the-launch",
@@ -201,6 +255,8 @@
     "lang": "ru",
     "title": "Запуск",
     "art": "/reading/the-launch.webp",
-    "series": "moon"
+    "series": "moon",
+    "date": "2026-12-10",
+    "order": 3
   }
 ]
