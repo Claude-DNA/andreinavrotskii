@@ -1,5 +1,4 @@
-import { isRussianSite } from "../site-language";
-export async function generateMetadata() {
-  return {title: await isRussianSite() ? "Познавательные статьи" : "Learn", alternates:{canonical:"/learn"}};
+import { redirect } from "next/navigation";
+export default function Page() {
+  redirect("/articles#learn");
 }
-export { Learn as default } from "../library/IndexPages";

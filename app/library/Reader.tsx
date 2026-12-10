@@ -22,8 +22,8 @@ export async function Reader({section, slug}: {section: Section; slug: string}) 
   const body: string = (await import("./text/" + w.slug + "-" + w.lang + ".json")).default;
   const other = catalog.find(v => v.slug === slug && v.section === section && v.lang !== w.lang);
   const series = w.series === "moon";
-  const back = section === "learn" ? "/learn" : section === "essays" ? "/essays" : series ? "/writing/series/lunar-base" : "/writing";
-  const label = section === "learn" ? (ru ? "← Познавательные статьи" : "← Educational articles") : section === "essays" ? (ru ? "← Эссе" : "← Essays") : series ? (ru ? "← Рассказы с лунной базы" : "← Stories from the Lunar Base") : (ru ? "← Литература и сценарии" : "← Writing");
+  const back = section === "learn" ? "/articles#learn" : section === "essays" ? "/articles#essays" : series ? "/writing/series/lunar-base" : "/writing";
+  const label = section === "learn" ? (ru ? "← Статьи" : "← Articles") : section === "essays" ? (ru ? "← Статьи" : "← Articles") : series ? (ru ? "← Рассказы с лунной базы" : "← Stories from the Lunar Base") : (ru ? "← Литература и сценарии" : "← Writing");
   const words = body.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
   const minutes = Math.max(1, Math.round(words / (ru ? 180 : 230)));
   const next = series ? catalog.filter(v => v.series === w.series && v.lang === w.lang && v.section === section)

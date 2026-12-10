@@ -1,5 +1,6 @@
-import { isRussianSite } from "../site-language";
-export async function generateMetadata() {
-  return {title: await isRussianSite() ? "Эссе" : "Essays", alternates:{canonical:"/essays"}};
+import { redirect } from "next/navigation";
+type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
+export default async function Page({ searchParams }: Props) {
+  const { topic } = await searchParams;
+  redirect((typeof topic === "string" ? "/articles?topic=" + encodeURIComponent(topic) : "/articles") + "#essays");
 }
-export { Essays as default } from "../library/IndexPages";

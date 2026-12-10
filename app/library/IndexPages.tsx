@@ -69,27 +69,51 @@ export async function Writing({searchParams}:{searchParams:Query}) {
   </main>;
 }
 
-export async function Essays({searchParams}:{searchParams:Query}) {
+export async function Articles({searchParams}:{searchParams:Query}) {
   const ru = await isRussianSite();
   const {topic} = await searchParams;
   const topics = {"":ru?"Все эссе":"All essays",alignment:ru?"Согласование ИИ":"AI alignment",treaty:ru?"Мирный договор":"Peace Treaty Architecture",society:ru?"Общество и будущее":"Society & future"};
   const selected = Object.keys(topics).find(k=>k===topic) || "";
-  const items = catalog(ru).filter(w=>w.section==="essays" && (!selected || w.category===selected)).sort((a,b)=>a.order-b.order);
+  const all = catalog(ru);
+  const essays = all.filter(w=>w.section==="essays" && (!selected || w.category===selected)).sort((a,b)=>a.order-b.order);
+  const learn = all.filter(w=>w.section==="learn").sort((a,b)=>(b.date||"").localeCompare(a.date||""));
   return <main className="folio">
-    <h1>{ru?"Эссе":"Essays"}</h1>
-    <div className="filters">{Object.entries(topics).map(([k,v])=>
-      <a key={k} aria-current={selected===k?"true":undefined} href={k?"/essays?topic="+k:"/essays"}>{v}</a>)}</div>
-    <div className="max-w-3xl">{items.map(w=><Card key={w.slug} w={w} ru={ru}/>)}</div>
-    <a href="/projects/claude-dna" className="accent">Claude DNA →</a>
+    <h1>{ru?"Статьи":"Articles"}</h1>
+    <div className="filters">
+      <a href="#essays">{ru?"Эссе":"Essays"}</a>
+      <a href="#learn">{ru?"Познавательные статьи":"Educational articles"}</a>
+    </div>
+    <section id="essays" className="scroll-mt-28">
+      <h2>{ru?"Эссе":"Essays"}</h2>
+      <div className="filters">{Object.entries(topics).map(([k,v])=>
+        <a key={k} aria-current={selected===k?"true":undefined} href={(k?"/articles?topic="+k:"/articles")+"#essays"}>{v}</a>)}</div>
+      <div className="max-w-3xl">{essays.map(w=><Card key={w.slug} w={w} ru={ru}/>)}</div>
+      <a href="/projects/claude-dna" className="accent">Claude DNA →</a>
+    </section>
+    <section id="learn" className="scroll-mt-28 mt-16">
+      <h2>{ru?"Познавательные статьи":"Educational articles"}</h2>
+      <div className="filters"><a href={playlist}>{ru?"Плейлист AI 101":"AI 101 playlist"} ↗</a><a href={channel}>YouTube ↗</a></div>
+      <div className="max-w-3xl">{learn.map(w=><Card key={w.slug} w={w} ru={ru}/>)}</div>
+    </section>
   </main>;
 }
 
-export async function Learn() {
+export async function Craft() {
   const ru = await isRussianSite();
-  const items = catalog(ru).filter(w=>w.section==="learn").sort((a,b)=>(b.date||"").localeCompare(a.date||""));
-  return <main className="folio"><h1>{ru?"Познавательные статьи":"Educational articles"}</h1>
-    <div className="filters"><a href={playlist}>{ru?"Плейлист AI 101":"AI 101 playlist"} ↗</a><a href={channel}>YouTube ↗</a></div>
-    <div className="max-w-3xl">{items.map(w=><Card key={w.slug} w={w} ru={ru}/>)}</div>
+  const t = (en:string, rus:string) => ru ? rus : en;
+  const crafts = [
+    ["dolls", t("Portrait dolls","Портретные куклы"), t("Dolls that capture the likeness of a real person, made in my own portrait doll studio.","Куклы, передающие черты конкретного человека. Их создавала моя мастерская портретной куклы.")],
+    ["leather", t("Leatherwork","Изделия из кожи"), t("Handmade leather pieces.","Изделия из кожи ручной работы.")],
+    ["candles", t("Carved candles","Резные свечи"), t("Candles carved by hand.","Свечи, вырезанные вручную.")],
+  ];
+  return <main className="folio">
+    <h1>{t("Craft","Ремесло")}</h1>
+    <p className="max-w-2xl">{t("Long before stories and AI, I worked with my hands. This page collects some of those pieces.","Задолго до рассказов и ИИ я работал руками. Здесь собраны некоторые из этих работ.")}</p>
+    {crafts.map(([id,title,copy]) => <section key={id} id={id} className="scroll-mt-28 mt-12">
+      <h2>{title}</h2>
+      <p className="max-w-2xl">{copy}</p>
+      <p className="mt-3 text-sm text-warm-200/60">{t("Photos coming soon.","Фотографии скоро появятся.")}</p>
+    </section>)}
   </main>;
 }
 

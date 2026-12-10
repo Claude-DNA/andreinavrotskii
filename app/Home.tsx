@@ -9,8 +9,8 @@ export default function Home({russian:ru}:{russian:boolean}) {
   const tiles = [
     ["writing",ru?"Литература":"Writing",ru?"Рассказы, романы и сценарии":"Stories, novels and screenplays",count("writing")],
     ["projects",ru?"Проекты":"Projects",ru?"От идеи до прототипа":"From idea to prototype",count("projects")],
-    ["essays",ru?"Эссе":"Essays",ru?"Человек и ИИ":"Humanity and AI",count("essays")],
-    ["learn",ru?"Статьи":"Learn",ru?"Как устроен ИИ":"How AI works",count("learn")],
+    ["articles",ru?"Статьи":"Articles",ru?"Эссе и познавательные статьи об ИИ":"Essays and explainers on AI",count("essays")+count("learn")],
+    ["craft",ru?"Ремесло":"Craft",ru?"Куклы, кожа и резные свечи":"Dolls, leather and carved candles",null],
     ["about",ru?"Обо мне":"About",ru?"Мой путь и принципы":"My background and principles",null]
   ];
   return <main className="folio welcome">

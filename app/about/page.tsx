@@ -8,13 +8,13 @@ import Philosophy from "../components/Philosophy";
 export default async function Page() {
   const ru = await isRussianSite();
   const timeline = ru ? [
-    ["Ремесло","Мастерская портретной куклы и работа с кожей."],
+    ["Ремесло","Мастерская портретной куклы, работа с кожей и резные свечи."],
     ["Управление","Более пятнадцати лет в руководящих должностях. Две компании и два региональных филиала с нуля."],
-    ["Сегодня","Рассказы, исследования ИИ и совместная работа с ИИ над прототипами."]
+    ["Сегодня","Работа в крупной производственной компании. Рассказы, исследования ИИ и совместная работа с ИИ над прототипами."]
   ] : [
-    ["Craft","A portrait doll studio and leatherwork."],
+    ["Craft","A portrait doll studio, leatherwork and carved candles."],
     ["Management","Over fifteen years in leadership, including launching and running two companies and two regional branches."],
-    ["Today","Fiction, independent AI research and building prototypes with AI."]
+    ["Today","Work at a large manufacturing company. Fiction, independent AI research and building prototypes with AI."]
   ];
   return <main className="bio">
     <About russian={ru}/>

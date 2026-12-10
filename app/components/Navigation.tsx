@@ -21,19 +21,20 @@ export default function Navigation({ russian: ru }: { russian: boolean }) {
       [lunarPath,t("Lunar Base","Лунная база")],
       ["/writing?type=novels",t("Novels","Романы")],
       ["/writing?type=screenplays",t("Screenplays","Сценарии")]]],
-    ["/essays",t("Essays","Эссе"),[
-      ["/essays",t("All essays","Все эссе")],
-      ["/essays?topic=alignment",t("AI alignment","Согласование ИИ")],
-      ["/essays?topic=treaty",t("Peace Treaty Architecture","Архитектура мирного договора")],
-      ["/essays?topic=society",t("Society & future","Общество и будущее")]]],
+    ["/craft",t("Craft","Ремесло"),[
+      ["/craft#dolls",t("Portrait dolls","Портретные куклы")],
+      ["/craft#leather",t("Leatherwork","Изделия из кожи")],
+      ["/craft#candles",t("Carved candles","Резные свечи")]]],
     ["/projects",t("Projects","Проекты"),[
       ["/projects",t("All projects","Все проекты")],
       ...["claude-dna","contextube","context-cloud","life-drive"].flatMap(slug => projects.filter(w => w.slug === slug))
         .map((w):[string,string] => [w.href, w.slug === "context-cloud" ? "Cloud Studio" : w.title]),
       ["/projects#other",t("Other projects","Другие проекты")]]],
-    ["/learn",t("Learn","Статьи"),[
-      ["/learn",t("Educational articles","Познавательные статьи")],
-      [playlist || "/learn",t("AI 101 playlist","Плейлист AI 101")],
+    ["/articles",t("Articles","Статьи"),[
+      ["/articles",t("All articles","Все статьи")],
+      ["/articles#essays",t("Essays","Эссе")],
+      ["/articles#learn",t("Educational articles","Познавательные статьи")],
+      [playlist || "/articles#learn",t("AI 101 playlist","Плейлист AI 101")],
       [channel,t("YouTube channel","Канал на YouTube")]]],
     ["/about",t("About","Обо мне"),[
       ["/about",t("Biography","Биография")],
@@ -44,8 +45,8 @@ export default function Navigation({ russian: ru }: { russian: boolean }) {
   useEffect(() => {
     function update() {
       const legacy:Record<string,string> = {
-        "#writing":"/writing", "#projects":"/projects", "#essays":"/essays",
-        "#learn":"/learn", "#about":"/about", "#contact":"/contact",
+        "#writing":"/writing", "#projects":"/projects", "#essays":"/articles#essays",
+        "#learn":"/articles#learn", "#craft":"/craft", "#about":"/about", "#contact":"/contact",
         "#philosophy":"/about#philosophy", "#lunar-stories":lunarPath
       };
       const target = legacy[location.hash];
