@@ -22,10 +22,11 @@ export default function Navigation({ russian: ru }: { russian: boolean }) {
       ["/writing?type=novels",t("Novels","Романы")],
       ["/writing?type=screenplays",t("Screenplays","Сценарии")]]],
     ["/craft",t("Craft","Ремесло"),[
+      ["/craft",t("All crafts","Всё ремесло")],
       ["/craft#dolls",t("Portrait dolls","Портретные куклы")],
-      ["/craft#leather",t("Leatherwork","Изделия из кожи")],
+      ["/craft/leather",t("Leatherwork","Изделия из кожи")],
       ["/craft#candles",t("Carved candles","Резные свечи")],
-      ["/craft#design",t("3D design","3D-дизайн")]]],
+      ["/craft/3d",t("3D design","3D-дизайн")]]],
     ["/projects",t("Projects","Проекты"),[
       ["/projects",t("All projects","Все проекты")],
       ...["claude-dna","contextube","context-cloud","life-drive"].flatMap(slug => projects.filter(w => w.slug === slug))

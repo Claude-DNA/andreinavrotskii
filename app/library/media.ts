@@ -14,6 +14,26 @@ export const leather: Photo[] = [
   { file: "open-wallet", width: 1024, height: 768, en: "Wallet, opened flat", ru: "Кошелёк в развороте" },
   { file: "brown-cover", width: 1400, height: 1310, en: "Leather cover", ru: "Кожаная обложка" },
   { file: "closed-wallet", width: 1050, height: 1400, en: "Wallet", ru: "Кошелёк" },
+  { file: "beetle-closeup", width: 1179, height: 776, en: "Stag beetle relief, close-up", ru: "Рельеф жука-оленя крупным планом" },
+  { file: "bifold-open", width: 1400, height: 1050, en: "Bifold wallet, open", ru: "Бумажник в развороте" },
+  { file: "bifold-back", width: 1400, height: 1050, en: "Bifold wallet, back", ru: "Бумажник, вид сзади" },
+  { file: "dark-wallet", width: 1050, height: 1400, en: "Dark brown wallet", ru: "Тёмно-коричневый кошелёк" },
+  { file: "dark-cover", width: 1050, height: 1400, en: "Dark brown cover", ru: "Тёмно-коричневая обложка" },
+];
+
+export const dolls: Photo[] = [
+  { file: "skier", width: 1050, height: 1400, en: "Skier, on the workshop bench", ru: "Лыжник на столе мастерской" },
+  { file: "bench", width: 1050, height: 1400, en: "Lady on a park bench", ru: "Дама на скамейке" },
+  { file: "suit", width: 1050, height: 1400, en: "Gentleman in a grey suit", ru: "Мужчина в сером костюме" },
+  { file: "hatter", width: 1050, height: 1400, en: "The Hatter", ru: "Шляпник" },
+];
+
+export const candles: Photo[] = [
+  { file: "pink", width: 1050, height: 1400, en: "Pink and turquoise carved candle", ru: "Розово-бирюзовая резная свеча" },
+  { file: "workshop", width: 1050, height: 1400, en: "A candle in the workshop", ru: "Свеча в мастерской" },
+  { file: "pair", width: 1400, height: 1050, en: "Two carved candles", ru: "Две резные свечи" },
+  { file: "violet", width: 1050, height: 1400, en: "Violet carved candle", ru: "Фиолетовая резная свеча" },
+  { file: "green", width: 1050, height: 1400, en: "Green carved candle", ru: "Зелёная резная свеча" },
 ];
 
 export const design3d: Photo[] = [

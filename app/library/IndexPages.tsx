@@ -1,5 +1,7 @@
 import Gallery from "../components/Gallery";
-import { leather, design3d, gallery } from "./media";
+import { gallery } from "./media";
+import { crafts, hasPage, Craft } from "./crafts";
+import { notFound } from "next/navigation";
 import { catalog, Entry, lunarStories, lunarCover, lunarPath, playlist, channel } from "./index";
 import { isRussianSite, englishUrl, russianUrl } from "../site-language";
 
@@ -100,37 +102,47 @@ export async function Articles({searchParams}:{searchParams:Query}) {
   </main>;
 }
 
-export async function Craft() {
+function CraftLinks({c,ru}:{c:Craft;ru:boolean}) {
+  if (!c.links) return null;
+  return <>
+    <p className="mt-3 max-w-2xl text-sm text-warm-200/80">{ru?"Программы":"Software"}: {c.software}</p>
+    <div className="filters mt-4">{c.links.map(l => l.download
+      ? <a key={l.href} href={l.href} download>{ru?l.ru:l.en} ↓</a>
+      : <a key={l.href} href={l.href}>{ru?l.ru:l.en} ↗</a>)}</div>
+  </>;
+}
+
+export async function CraftOverview() {
   const ru = await isRussianSite();
   const t = (en:string, rus:string) => ru ? rus : en;
-  const crafts = [
-    ["dolls", t("Portrait dolls","Портретные куклы"), t("Dolls that capture the likeness of a real person, made in my own portrait doll studio.","Куклы, передающие черты конкретного человека. Их создавала моя мастерская портретной куклы.")],
-    ["leather", t("Leatherwork","Изделия из кожи"), t("Wallets, covers and card holders made by hand, with tooled relief, hand painting and hand stitching.","Кошельки, обложки и картхолдеры ручной работы: рельефное тиснение, роспись и ручной шов.")],
-    ["candles", t("Carved candles","Резные свечи"), t("Candles carved by hand.","Свечи, вырезанные вручную.")],
-    ["design", t("3D design","3D-дизайн"), t("From 2016 to 2022 I worked as a freelance 3D artist. I built jewellery models for an American jewellery company, for visualisation and 3D-printed casting moulds. I made architectural and interior visualisations for clients and architecture studios. For three years I supervised groups of students at ARCHI.Teach Graphic School in New Zealand as they learned 3ds Max and Unreal Engine 4.","С 2016 по 2022 год я работал фрилансером в 3D. Создавал модели украшений для американской ювелирной компании — для визуализации и 3D-печати литейных форм. Делал визуализации архитектуры и интерьеров для заказчиков и архитектурных студий. Три года курировал группы студентов новозеландской онлайн-школы ARCHI.Teach Graphic School, которые осваивали 3ds Max и Unreal Engine 4.")],
-  ];
-  const links3d = [
-    ["/craft/3d/Andrei_Navrotskii_3D_Portfolio.pdf", t("Download portfolio (PDF, 4 MB)","Скачать портфолио (PDF, 4 МБ)")],
-    ["https://drive.google.com/drive/folders/1a_vfr0zkpADTyIS0Xm_jBpP-li0Cqiw-?usp=sharing", t("More works on Google Drive","Другие работы на Google Диске")],
-    ["https://youtube.com/playlist?list=PLSE6AxWnsFcjWIiPkw9Klq3axqkEi5OXK", t("Interior pipelines on YouTube","Интерьеры: процесс работы на YouTube")],
-    ["https://youtube.com/playlist?list=PLSE6AxWnsFciJZOWD82PZfEWs85wzjLAF", t("Exterior pipelines on YouTube","Экстерьеры: процесс работы на YouTube")],
-  ];
   return <main className="folio">
     <h1>{t("Craft","Ремесло")}</h1>
-    <p className="max-w-2xl">{t("Long before stories and AI, I worked with my hands. This page collects some of those pieces.","Задолго до рассказов и ИИ я работал руками. Здесь собраны некоторые из этих работ.")}</p>
-    {crafts.map(([id,title,copy]) => <section key={id} id={id} className="scroll-mt-28 mt-12">
-      <h2>{title}</h2>
-      <p className="max-w-2xl">{copy}</p>
-      {id==="design" && <>
-        <p className="mt-3 max-w-2xl text-sm text-warm-200/80">{t("Software","Программы")}: 3ds Max, Corona Renderer, V-Ray, Arnold, AutoCAD, Rhinoceros, Fusion 360, Unreal Engine 4, ZBrush, Adobe Photoshop.</p>
-        <div className="filters mt-4">{links3d.map(([href,label]) => href.endsWith(".pdf")
-          ? <a key={href} href={href} download>{label} ↓</a>
-          : <a key={href} href={href}>{label} ↗</a>)}</div>
-      </>}
-      {id==="leather" ? <Gallery items={gallery(leather,"/craft/leather/",ru)} label={title}/> :
-       id==="design" ? <Gallery items={gallery(design3d,"/craft/3d/",ru)} label={title}/> :
-        <p className="mt-3 text-sm text-warm-200/60">{t("Photos coming soon.","Фотографии скоро появятся.")}</p>}
-    </section>)}
+    <p className="max-w-2xl">{t("Long before stories and AI, I worked with my hands. Here is a selection; each section opens the full collection.","Задолго до рассказов и ИИ я работал руками. Здесь собраны избранные работы, а в каждом разделе можно открыть всю коллекцию.")}</p>
+    {crafts.map(c => {
+      const title = ru ? c.title.ru : c.title.en;
+      const page = hasPage(c);
+      return <section key={c.slug} id={c.slug === "3d" ? "design" : c.slug} className="scroll-mt-28 mt-12">
+        <h2>{page ? <a href={"/craft/"+c.slug}>{title} →</a> : title}</h2>
+        <p className="max-w-2xl">{ru ? c.text.ru : c.text.en}</p>
+        <CraftLinks c={c} ru={ru}/>
+        <Gallery ru={ru} label={title} items={gallery(c.photos.slice(0, c.preview), c.dir, ru)}/>
+        {page && <a className="accent mt-4 inline-block" href={"/craft/"+c.slug}>{t("See all","Смотреть все работы")} ({c.photos.length}) →</a>}
+      </section>;
+    })}
+  </main>;
+}
+
+export async function CraftPage({slug}:{slug:string}) {
+  const ru = await isRussianSite();
+  const c = crafts.find(c => c.slug === slug);
+  if (!c) notFound();
+  const title = ru ? c.title.ru : c.title.en;
+  return <main className="folio">
+    <a className="accent" href="/craft">{ru?"← Ремесло":"← Craft"}</a>
+    <h1 className="pt-8">{title}</h1>
+    <p className="max-w-2xl">{ru ? c.text.ru : c.text.en}</p>
+    <CraftLinks c={c} ru={ru}/>
+    <Gallery ru={ru} label={title} items={gallery(c.photos, c.dir, ru)}/>
   </main>;
 }
 
