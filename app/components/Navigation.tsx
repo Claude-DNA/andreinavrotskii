@@ -41,7 +41,16 @@ export default function Navigation({ russian: ru }: { russian: boolean }) {
     ["/contact",t("Contact","Контакты"),[]]
   ];
   useEffect(() => {
-    function update() { setSuffix(location.search + location.hash); }
+    function update() {
+      const legacy:Record<string,string> = {
+        "#writing":"/writing", "#projects":"/projects", "#essays":"/essays",
+        "#learn":"/learn", "#about":"/about", "#contact":"/contact",
+        "#philosophy":"/about#philosophy", "#lunar-stories":lunarPath
+      };
+      const target = legacy[location.hash];
+      if (path === "/" && target) location.replace(target);
+      setSuffix(location.search + location.hash);
+    }
     function outside(e:PointerEvent) {
       if (!nav.current?.contains(e.target as Node)) { setOpen(""); setMobile(false); }
     }

@@ -1,57 +1,47 @@
-"use client";
+import { catalog, channel } from "./library";
+import { Shelf } from "./library/IndexPages";
 
-import { useEffect } from "react";
-
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Projects from "./components/Projects";
-import WrittenWorks from "./components/WrittenWorks";
-import Philosophy from "./components/Philosophy";
-import Contact from "./components/Contact";
-
-
-export default function Home({ russian }: { russian: boolean }) {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
-    );
-
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <>
-
-      <main>
-        <Hero russian={russian} />
-        <About russian={russian} />
-        <Projects russian={russian} />
-        <WrittenWorks russian={russian} />
-        <section id="essays" className="py-20 bg-charcoal-800/40">
-            <div className="section-container">
-              <h2 className="section-heading"><a className="gold-accent hover:underline" href="/essays">{russian ? "Эссе →" : "Essays →"}</a></h2>
-              <p className="max-w-2xl text-warm-200/80">{russian ? "Об искусственном интеллекте, человеческом труде и том, как нам жить и меняться вместе." : "What happens to human purpose when work becomes optional? What can a group of AI agents learn together? Essays on cooperation, agency and life alongside AI."}</p>
-            </div>
-        </section>
-        <section id="learn" className="py-20">
-          <div className="section-container">
-            <h2 className="section-heading"><a href="/learn" className="gold-accent hover:underline">{russian ? "Познавательные статьи →" : "Educational articles →"}</a></h2>
-            <p className="max-w-2xl text-warm-200/80">{russian ? "Как чат-бот подбирает следующее слово и чему он успел научиться до нашего первого вопроса?" : "How does a chatbot choose its next word, and what has it already learned before we ask our first question?"}</p>
-          </div>
-        </section>
-        <Philosophy russian={russian} />
-        <Contact russian={russian} />
-      </main>
-
-    </>
-  );
+export default function Home({russian:ru}:{russian:boolean}) {
+  const works = catalog(ru);
+  const count = (section:string) => works.filter(w => w.section===section).length;
+  const latest = works.filter(w => w.date && w.status !== "paused")
+    .sort((a,b) => (b.date || "").localeCompare(a.date || "") || b.order-a.order).slice(0,3);
+  const tiles = [
+    ["writing",ru?"Литература":"Writing",ru?"Рассказы, романы и сценарии":"Stories, novels and screenplays",count("writing")],
+    ["projects",ru?"Проекты":"Projects",ru?"От идеи до прототипа":"From idea to prototype",count("projects")],
+    ["essays",ru?"Эссе":"Essays",ru?"Человек и ИИ":"Humanity and AI",count("essays")],
+    ["learn",ru?"Статьи":"Learn",ru?"Как устроен ИИ":"How AI works",count("learn")],
+    ["about",ru?"Обо мне":"About",ru?"Мой путь и принципы":"My background and principles",null]
+  ];
+  return <main className="folio welcome">
+    <header className="introduction">
+      <img src="/Images/portrait-smile-800.jpg" alt="" width="800" height="800"/>
+      <div>
+        <div className="accent tracking-wide mb-3">{ru?"Творение и творец":"Creature and Creator"}</div>
+        <h1>{ru?"Андрей Навроцкий":"Andrei Navrotskii"}</h1>
+        <p>{ru?"Я пишу фантастику и исследую, каким может быть общее будущее человека и искусственного интеллекта. Вместе с ИИ я воплощаю свои идеи в работающих проектах.":"I write science fiction and explore the future of human and artificial intelligence. I also build projects with AI as my creative collaborator."}</p>
+      </div>
+    </header>
+    <section>
+      <h2>{ru?"С чего начать":"Start here"}</h2>
+      <div className="doors">{tiles.map(([slug,title,copy,total])=>
+        <a key={slug} href={"/"+slug}>
+          <span className="headline">{title}</span>
+          <sup>{total ?? "↗"}</sup>
+          <small>{copy}</small>
+        </a>)}</div>
+    </section>
+    <section>
+      <h2>{ru?"Новое на сайте":"New on the site"}</h2>
+      <Shelf items={latest} ru={ru}/>
+    </section>
+    <div className="reach">
+      <a href="mailto:andreinavrotskii101@gmail.com">andreinavrotskii101@gmail.com</a>
+      <a href={channel}>YouTube</a>
+      <a href="https://www.instagram.com/andreinavrotskii/">Instagram</a>
+      <a href="https://www.linkedin.com/in/andreinavrotskii/">LinkedIn</a>
+      <a href="https://github.com/Claude-DNA">GitHub</a>
+      <a href="/contact">{ru?"Все контакты":"All contacts"} →</a>
+    </div>
+  </main>;
 }
