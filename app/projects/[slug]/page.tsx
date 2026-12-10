@@ -7,6 +7,8 @@ import ConteXtubeOverview from "../ConteXtubeOverview";
 import ConteXtubeOverviewRu from "../ConteXtubeOverviewRu";
 import CloudStudioOverviewRu from "../CloudStudioOverviewRu";
 import { projectsRu } from "../catalog-ru";
+import Gallery from "../../components/Gallery";
+import { dreams, gallery } from "../../library/media";
 import { projects } from "../catalog";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -56,6 +58,7 @@ export default async function ProjectPage(props: Props) {
             <p className="mt-3 leading-relaxed text-warm-200/80">{section.text}</p>
           </section>
         ))}
+        {p.slug === "claude-dna" && <Gallery items={gallery(dreams, "/dreams/", ru, false)} label={t("Claude's dreams", "Сны Клода")} />}
         <footer className="mt-12 border-t border-charcoal-600/50 pt-5 flex flex-wrap gap-6 text-gold-400">
           {p.slug === "context-cloud" && ru && <a href="/projects/contextube" className="hover:underline">Узнать больше о ConteXtube</a>}
           {p.slug === "contextube" && ru && <a href="/projects/context-cloud" className="hover:underline">Подробнее о Context Cloud Studio</a>}

@@ -1,3 +1,5 @@
+import Gallery from "../components/Gallery";
+import { leather, gallery } from "./media";
 import { catalog, Entry, lunarStories, lunarCover, lunarPath, playlist, channel } from "./index";
 import { isRussianSite, englishUrl, russianUrl } from "../site-language";
 
@@ -103,7 +105,7 @@ export async function Craft() {
   const t = (en:string, rus:string) => ru ? rus : en;
   const crafts = [
     ["dolls", t("Portrait dolls","Портретные куклы"), t("Dolls that capture the likeness of a real person, made in my own portrait doll studio.","Куклы, передающие черты конкретного человека. Их создавала моя мастерская портретной куклы.")],
-    ["leather", t("Leatherwork","Изделия из кожи"), t("Handmade leather pieces.","Изделия из кожи ручной работы.")],
+    ["leather", t("Leatherwork","Изделия из кожи"), t("Wallets, covers and card holders made by hand, with tooled relief, hand painting and hand stitching.","Кошельки, обложки и картхолдеры ручной работы: рельефное тиснение, роспись и ручной шов.")],
     ["candles", t("Carved candles","Резные свечи"), t("Candles carved by hand.","Свечи, вырезанные вручную.")],
   ];
   return <main className="folio">
@@ -112,7 +114,8 @@ export async function Craft() {
     {crafts.map(([id,title,copy]) => <section key={id} id={id} className="scroll-mt-28 mt-12">
       <h2>{title}</h2>
       <p className="max-w-2xl">{copy}</p>
-      <p className="mt-3 text-sm text-warm-200/60">{t("Photos coming soon.","Фотографии скоро появятся.")}</p>
+      {id==="leather" ? <Gallery items={gallery(leather,"/craft/leather/",ru)} label={title}/> :
+        <p className="mt-3 text-sm text-warm-200/60">{t("Photos coming soon.","Фотографии скоро появятся.")}</p>}
     </section>)}
   </main>;
 }
