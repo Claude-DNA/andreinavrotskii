@@ -21,16 +21,23 @@ export async function Reader({section, slug}: {section: Section; slug: string}) 
   const ru = w.lang === "ru";
   const body: string = (await import("./text/" + w.slug + "-" + w.lang + ".json")).default;
   const other = catalog.find(v => v.slug === slug && v.section === section && v.lang !== w.lang);
-  const back = section === "learn" ? "/learn" : section === "essays" ? "/essays" : "/#writing";
-  const label = section === "learn" ? (ru ? "← Познавательные статьи" : "← Educational articles") : section === "essays" ? (ru ? "← Эссе" : "← Essays") : (ru ? "← Книги и сценарии" : "← Writing");
+  const series = w.series === "moon";
+  const back = section === "learn" ? "/learn" : section === "essays" ? "/essays" : series ? "/writing/series/lunar-base" : "/writing";
+  const label = section === "learn" ? (ru ? "← Познавательные статьи" : "← Educational articles") : section === "essays" ? (ru ? "← Эссе" : "← Essays") : series ? (ru ? "← Рассказы с лунной базы" : "← Stories from the Lunar Base") : (ru ? "← Литература и сценарии" : "← Writing");
+  const words = body.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+  const minutes = Math.max(1, Math.round(words / (ru ? 180 : 230)));
+  const next = series ? catalog.filter(v => v.series === w.series && v.lang === w.lang && v.section === section)
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0)).find(v => (v.order ?? 0) > (w.order ?? 0)) : undefined;
   return <main lang={w.lang} className={styles.reader}>
     <a href={back}>{label}</a>
-    <article><header><h1>{w.title}</h1><p>{ru ? "Андрей Навроцкий" : "Andrei Navrotskii"}</p>
-      {other && <a href={(ru ? englishUrl : russianUrl) + "/" + section + "/" + slug} hrefLang={other.lang}>{ru ? "Read in English" : "Читать по-русски"}</a>}
+    <article><header><h1>{w.title}</h1><p>{ru ? "Андрей Навроцкий" : "Andrei Navrotskii"} · {ru ? minutes + " мин чтения" : minutes + " min read"}</p>
+      {other && <a href={(ru ? englishUrl : russianUrl) + "/" + section + "/" + slug} hrefLang={other.lang}>{ru ? "Читать на английском" : "Читать по-русски"}</a>}
       {w.playlist && <p><a href={w.playlist}>{ru ? "Смотреть плейлист на YouTube" : "Watch the YouTube playlist"}</a></p>}
     </header>
     {w.art && <img className="mb-8 w-full rounded-lg" src={w.art} alt="" />}
     <div className={styles.prose + " [&_h2]:my-6 [&_h2]:text-3xl [&_h3]:my-4 [&_h3]:text-2xl [&_ul]:list-disc [&_ol]:list-decimal [&_li]:ml-6 [&_a]:underline"} dangerouslySetInnerHTML={{__html:body}} />
-    </article><a href={back}>{label}</a>
+    </article>
+    {next && <a href={"/" + section + "/" + next.slug}>{ru ? "Следующий рассказ: " : "Next in the series: "}{next.title} →</a>}
+    <a href={back}>{label}</a>
   </main>;
 }

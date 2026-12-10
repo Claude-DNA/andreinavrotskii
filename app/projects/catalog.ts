@@ -5,7 +5,7 @@ type Project = {
   titleRu?: string;
   url: string | null;
   description: string;
-  descriptionRu?: string;
+  summaryRu?: string;
   moonshot?: string;
   details?: { heading: string; text: string }[];
 };
@@ -15,7 +15,7 @@ export const projects: Project[] = [
     slug: "claude-dna",
     title: "Claude DNA",
     summary: "An experiment in carrying a working relationship with Claude from one conversation to the next.",
-    descriptionRu: "Открытый исследовательский проект о том, как сохранить ход совместной работы с Claude между разговорами.",
+    summaryRu: "Открытый исследовательский проект о том, как сохранить ход совместной работы с Claude между разговорами.",
     url: "https://claudedna.com/",
     description: "A fresh conversation can begin with the right facts and still lose the thread. Why did we abandon the previous approach? Which question were we saving for tomorrow? Claude DNA explores what a human and an AI can leave for their next meeting so they can pick up that work together.",
     details: [
@@ -28,10 +28,10 @@ export const projects: Project[] = [
     slug: "contextube",
     summary: "An illustrated library where readers and AI agents can explore the ideas, evidence and connections in a work.",
     title: "ConteXtube",
-    titleRu: "ContextTube",
+    titleRu: "ConteXtube",
     moonshot: "https://www.moremoonshots.com/moonshots/923f70cc-86d3-4554-a82f-8dee0531c8fe",
     url: "https://contextube.ai",
-    descriptionRu: "Платформа для писателей и сценаристов. Вместе с ИИ здесь можно придумать мир, проработать характеры героев и выстроить сюжет.",
+    summaryRu: "Иллюстрированная библиотека, где читатели и ИИ-агенты исследуют идеи, доводы и связи в произведении.",
     description:
       "Authors use Context Cloud Studio to map the characters, places, plot and ideas in a work. ConteXtube publishes that material in five layers. Readers can explore an illustrated feed, while AI agents can request just the depth they need through MCP or REST.",
   },
@@ -39,6 +39,8 @@ export const projects: Project[] = [
     slug: "per-aspera",
     summary: "A documentary crew follows human and AI miners for a season in the asteroid belt. Then their cameras record a discovery beneath the ice.",
     title: "Ice and Metal: Per Aspera",
+    titleRu: "Лёд и металл: Per Aspera",
+    summaryRu: "Документальная съёмочная группа проводит сезон с людьми и ИИ, добывающими ресурсы в поясе астероидов. Затем их камеры запечатлевают открытие подо льдом.",
     details: [
       { heading: "A season aboard Prospector’s Pride", text: "Captain Mira Sloane gave up a comfortable life to work in the asteroid belt. Dusty keeps the ship running across several mechanical bodies and wants the legal right to make art. Kira, the ship’s intelligence, is starting to make decisions her designers never anticipated. A documentary crew gets to know them over broken machinery and cold tea before its footage becomes evidence." },
       { heading: "From script to screen", text: "I drew on my own industrial shifts for the rhythm of life aboard the ship. The plan is ten hour-long episodes. We have screenplay drafts, a series bible, a first-season outline and ship layouts. Our next step is a short film that lets viewers see how the human and AI crewmates work together on a difficult shift." },
@@ -52,6 +54,7 @@ export const projects: Project[] = [
     summary: "Three novels in Russian about first contact, machine government and a war whose origins have been forgotten.",
     title: "The Path of People trilogy",
     titleRu: "Трилогия «Путь Людей»",
+    summaryRu: "Три романа на русском языке о первом контакте, власти машин и войне, истоки которой забыты.",
     details: [
       { heading: "Book 1 · The Path of People", text: "The more fiercely humanity resists the alien Hive, the worse the invasion gets. Someone has to ask why it came. About 70% of the manuscript is written." },
       { heading: "Book 2 · AI Nation", text: "When a rebel AI takes over distribution, household AIs stockpile supplies to protect their families. A treaty leaves the dispute in the hands of the machines. Can people agree on fair shares when even their houses have interests of their own? This book is at the concept stage." },
@@ -65,9 +68,9 @@ export const projects: Project[] = [
     slug: "context-cloud",
     summary: "A visual writing studio for building a story from its characters, places, scenes and ideas.",
     title: "Context Cloud Studio",
-    titleRu: "Context Cloud",
+    titleRu: "Context Cloud Studio",
     url: "https://contextcloud.studio",
-    descriptionRu: "Визуальный редактор вымышленных миров. Персонажи, сцена, мир, материалы, идеи и сюжетная арка образуют шесть связанных слоёв истории.",
+    summaryRu: "Визуальная студия для писателей, где история складывается из персонажей, мест, сцен и идей.",
     description:
       "Context Cloud Studio is a visual workspace for writers. Map what happens in a story, follow what each scene changes for the people in it, and try a line of dialogue in character before committing it to the manuscript.",
   },
@@ -76,9 +79,22 @@ export const projects: Project[] = [
     summary: "An iOS app that helps extrusion operators scan and match materials on the production floor.",
     title: "Op Assistant",
     url: null,
-    descriptionRu: "Приложение для iOS помогает операторам экструзионных линий сканировать и подбирать материалы с помощью ИИ. Доступно в TestFlight.",
+    summaryRu: "Приложение для iOS помогает операторам экструзионных линий сканировать и подбирать материалы с помощью ИИ. Доступно в TestFlight.",
     description:
       "iOS app for industrial operations. AI-powered material scanning and matching for plastic extrusion manufacturing. Available on TestFlight.",
+  },
+  {
+    slug: "life-drive",
+    title: "Life Drive",
+    titleRu: "Life Drive",
+    summary: "A life-tracking app where a companion creature lives in a 3D hexagonal world shaped by your habits.",
+    summaryRu: "Приложение для отслеживания жизни: спутник-существо живёт в трёхмерном мире из шестиугольников, который меняется вместе с вашими привычками.",
+    url: null,
+    description: "Life Drive turns everyday patterns into a world you can see. A companion creature moves across a 3D hexagonal landscape in response to how you live, and the terrain changes gradually over weeks.",
+    details: [
+      { heading: "A world that remembers", text: "Consistent rest grows flower meadows. Focused work builds dense surroundings. Goals you abandon do not disappear: they drift into the fog as mysterious shapes, waiting to be found again." },
+      { heading: "How it is built", text: "The app is being built with Three.js, hex-coordinate maths and terrain-evolution rules, with an AI guide that helps new users get started." },
+    ],
   },
   {
     slug: "ohana",
@@ -86,7 +102,7 @@ export const projects: Project[] = [
     title: "Ohana",
     details: [{ heading: "Why I started the studio", text: "I founded Ohana to explore what people and AI agents can make together. Ice and Metal: Per Aspera is one example. Its development brings writing and design into the same project, from a season outline and character arcs to ship layouts and visual studies for the mining fleet." }],
     url: null,
-    descriptionRu: "Студия, где люди и ИИ-агенты вместе берутся за творческие и технические проекты.",
+    summaryRu: "Студия, где люди и ИИ-агенты вместе берутся за творческие и технические проекты.",
     description:
       "Human-AI collaborative studio. A team of humans and AI agents working together across creative and technical projects.",
   },

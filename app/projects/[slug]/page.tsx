@@ -4,6 +4,9 @@ import { notFound } from "next/navigation";
 import { englishUrl, russianUrl, isRussianSite } from "../../site-language";
 import CloudStudioOverview from "../CloudStudioOverview";
 import ConteXtubeOverview from "../ConteXtubeOverview";
+import ConteXtubeOverviewRu from "../ConteXtubeOverviewRu";
+import CloudStudioOverviewRu from "../CloudStudioOverviewRu";
+import { projectsRu } from "../catalog-ru";
 import { projects } from "../catalog";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -17,44 +20,49 @@ async function getProject({ params }: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const p = await getProject(props);
-  const url = (await isRussianSite() ? russianUrl : englishUrl) + "/projects/" + p.slug;
-  const title = p.title + " — Andrei Navrotskii";
+  const ru = await isRussianSite();
+  const url = (ru ? russianUrl : englishUrl) + "/projects/" + p.slug;
+  const title = (ru ? p.titleRu ?? p.title : p.title) + (ru ? " — Андрей Навроцкий" : " — Andrei Navrotskii");
+  const description = ru ? p.summaryRu ?? p.summary : p.summary;
   return {
-    title, description: p.summary, alternates: { canonical: url },
-    openGraph: { title, description: p.summary, url, type: "article" },
-    twitter: { card: "summary", title, description: p.summary },
+    title, description, alternates: { canonical: url },
+    openGraph: { title, description, url, type: "article" },
+    twitter: { card: "summary", title, description },
   };
 }
 
 export default async function ProjectPage(props: Props) {
   const p = await getProject(props);
   const ru = await isRussianSite();
+  const local = ru ? projectsRu[p.slug] : undefined;
+  const title = ru ? p.titleRu ?? p.title : p.title;
+  const description = local?.description ?? p.description;
+  const details = local ? local.details : p.details;
+  const t = (en: string, rus: string) => (ru ? rus : en);
   return (
     <main className="max-w-3xl mx-auto px-6 py-12 md:py-20">
-      <a href="/projects" className="text-gold-400 hover:underline">{ru ? "← Все проекты" : "← All projects"}</a>
-      {ru && <aside className="mt-8 border-l border-gold-400 pl-4">
-        <p>{p.descriptionRu ?? (p.slug==="per-aspera" ? "Сериал о добыче льда в поясе астероидов." : "Трилогия «Путь Людей» о первом контакте и цивилизации машин.")}</p>
-        <p className="mt-2 text-gold-400">Полное описание пока доступно на английском языке.</p>
-      </aside>}
-      <article lang="en" className="mt-12">
+      <a href="/projects" className="text-gold-400 hover:underline">{t("← All projects", "← Все проекты")}</a>
+      <article lang={local ? "ru" : "en"} className="mt-12">
         {p.slug === "contextube" && (
-          <Image src="/projects/shared-context.webp" alt="A manuscript unfolds into luminous layers of connected ideas." width={1280} height={720} sizes="(max-width: 768px) 100vw, 720px" priority className="mb-8 w-full aspect-[2.6/1] object-cover rounded-lg" />
+          <Image src="/projects/shared-context.webp" alt={t("A manuscript unfolds into luminous layers of connected ideas.", "Рукопись раскрывается светящимися слоями связанных идей.")} width={1280} height={720} sizes="(max-width: 768px) 100vw, 720px" priority className="mb-8 w-full aspect-[2.6/1] object-cover rounded-lg" />
         )}
-        <h1 className="font-serif text-4xl md:text-6xl text-warm-50 leading-tight">{p.title}</h1>
-        <p className="mt-6 text-xl leading-relaxed text-warm-200">{p.description}</p>
-        {p.slug === "contextube" && <ConteXtubeOverview />}
-        {p.slug === "context-cloud" && <CloudStudioOverview />}
-        {p.details?.map(section => (
+        <h1 className="font-serif text-4xl md:text-6xl text-warm-50 leading-tight">{title}</h1>
+        <p className="mt-6 text-xl leading-relaxed text-warm-200">{description}</p>
+        {p.slug === "contextube" && (ru ? <ConteXtubeOverviewRu /> : <ConteXtubeOverview />)}
+        {p.slug === "context-cloud" && (ru ? <CloudStudioOverviewRu /> : <CloudStudioOverview />)}
+        {details?.map(section => (
           <section key={section.heading} className="mt-9">
             <h2 className="font-serif text-2xl text-warm-50">{section.heading}</h2>
             <p className="mt-3 leading-relaxed text-warm-200/80">{section.text}</p>
           </section>
         ))}
         <footer className="mt-12 border-t border-charcoal-600/50 pt-5 flex flex-wrap gap-6 text-gold-400">
-          {p.url && <a href={p.url} className="hover:underline">Visit {p.title} ↗</a>}
-          {p.moonshot && <a href={p.moonshot} className="hover:underline">Original post on More Moonshots ↗</a>}
-          {p.slug === "ohana" && <a href="/projects/per-aspera" className="hover:underline">Explore Ice and Metal: Per Aspera →</a>}
-          <a href="/contact" className="hover:underline">Contact Andrei</a>
+          {p.slug === "context-cloud" && ru && <a href="/projects/contextube" className="hover:underline">Узнать больше о ConteXtube</a>}
+          {p.slug === "contextube" && ru && <a href="/projects/context-cloud" className="hover:underline">Подробнее о Context Cloud Studio</a>}
+          {p.url && <a href={p.url} className="hover:underline">{t("Visit " + p.title, "Перейти на сайт " + p.title)} ↗</a>}
+          {p.moonshot && <a href={p.moonshot} className="hover:underline">{t("Original post on More Moonshots", "Исходная публикация на More Moonshots")} ↗</a>}
+          {p.slug === "ohana" && <a href="/projects/per-aspera" className="hover:underline">{t("Explore Ice and Metal: Per Aspera →", "Подробнее о «Льде и металле: Per Aspera» →")}</a>}
+          <a href="/contact" className="hover:underline">{t("Contact Andrei", "Связаться с Андреем")}</a>
         </footer>
       </article>
     </main>

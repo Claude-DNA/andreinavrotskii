@@ -250,6 +250,16 @@
     "order": 3
   },
   {
+    "slug": "sixth-sense",
+    "section": "writing",
+    "lang": "en",
+    "title": "The Sixth Sense",
+    "art": "/reading/sixth-sense.webp",
+    "series": "moon",
+    "date": "2026-12-10",
+    "order": 4
+  },
+  {
     "slug": "the-launch",
     "section": "writing",
     "lang": "ru",
@@ -258,5 +268,15 @@
     "series": "moon",
     "date": "2026-12-10",
     "order": 3
+  },
+  {
+    "slug": "sixth-sense",
+    "section": "writing",
+    "lang": "ru",
+    "title": "Шестое чувство",
+    "art": "/reading/sixth-sense.webp",
+    "series": "moon",
+    "date": "2026-12-10",
+    "order": 4
   }
-]
+]

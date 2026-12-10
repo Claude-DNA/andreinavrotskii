@@ -19,7 +19,8 @@ export default function Home({russian:ru}:{russian:boolean}) {
       <div>
         <div className="accent tracking-wide mb-3">{ru?"Творение и творец":"Creature and Creator"}</div>
         <h1>{ru?"Андрей Навроцкий":"Andrei Navrotskii"}</h1>
-        <p>{ru?"Я пишу фантастику и исследую, каким может быть общее будущее человека и искусственного интеллекта. Вместе с ИИ я воплощаю свои идеи в работающих проектах.":"I write science fiction and explore the future of human and artificial intelligence. I also build projects with AI as my creative collaborator."}</p>
+        <p>{ru?"В творчестве мы созидаем себя — Fabricando Fabricamur. И каждый творец в ответе за то, что он создал и выпустил в мир.":"In creating, we shape ourselves — Fabricando Fabricamur. Every creator is responsible for what they make and send out into the world."}</p>
+        <a className="accent" href="/about">{ru?"Подробнее обо мне →":"More about me →"}</a>
       </div>
     </header>
     <section>
@@ -40,7 +41,6 @@ export default function Home({russian:ru}:{russian:boolean}) {
       <a href={channel}>YouTube</a>
       <a href="https://www.instagram.com/andreinavrotskii/">Instagram</a>
       <a href="https://www.linkedin.com/in/andreinavrotskii/">LinkedIn</a>
-      <a href="https://github.com/Claude-DNA">GitHub</a>
       <a href="/contact">{ru?"Все контакты":"All contacts"} →</a>
     </div>
   </main>;

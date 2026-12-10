@@ -21,7 +21,7 @@ export default async function StoryPage() {
     <main lang="ru" className={styles.reader}>
       <a href="/#writing">← Книги и сценарии</a>
       <article>
-        <header><h1>Проблемы захвата технически развитых планет</h1><p>Андрей Навроцкий</p><a href={englishUrl + "/writing/peculiarities-of-planetary-conquest"} lang="en" hrefLang="en">Read in English</a></header>
+        <header><h1>Проблемы захвата технически развитых планет</h1><p>Андрей Навроцкий</p><a href={englishUrl + "/writing/peculiarities-of-planetary-conquest"} hrefLang="en">Читать на английском</a></header>
         <div className={styles.prose}>
           {paragraphs.map((paragraph, i) => (
             <Fragment key={i}>

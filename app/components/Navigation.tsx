@@ -28,8 +28,9 @@ export default function Navigation({ russian: ru }: { russian: boolean }) {
       ["/essays?topic=society",t("Society & future","Общество и будущее")]]],
     ["/projects",t("Projects","Проекты"),[
       ["/projects",t("All projects","Все проекты")],
-      ...projects.filter(w => w.category === "tools").map((w):[string,string] => [w.href,w.title]),
-      ["/projects#creative",t("Creative projects","Творческие проекты")]]],
+      ...["claude-dna","contextube","context-cloud","life-drive"].flatMap(slug => projects.filter(w => w.slug === slug))
+        .map((w):[string,string] => [w.href, w.slug === "context-cloud" ? "Cloud Studio" : w.title]),
+      ["/projects#other",t("Other projects","Другие проекты")]]],
     ["/learn",t("Learn","Статьи"),[
       ["/learn",t("Educational articles","Познавательные статьи")],
       [playlist || "/learn",t("AI 101 playlist","Плейлист AI 101")],

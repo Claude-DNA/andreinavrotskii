@@ -46,11 +46,12 @@ export function catalog(ru:boolean):Entry[] {
   const lang = ru ? "ru" : "en";
   const local = publications.filter(w => w.lang === lang);
   const fallback = publications.filter(w => w.lang !== lang &&
+    !(lang === "en" && w.section === "writing") &&
     !["problemy-zakhvata","peculiarities-of-planetary-conquest"].includes(w.slug) &&
     !local.some(v => v.slug === w.slug && v.section === w.section));
   const cards = projects.map(p => ({
     slug:p.slug, section:"projects", lang, title:ru ? p.titleRu ?? p.title : p.title,
-    summary:ru ? p.descriptionRu ?? p.summary : p.summary, href:"/projects/" + p.slug,
+    summary:ru ? p.summaryRu ?? p.summary : p.summary, href:"/projects/" + p.slug,
     art:p.slug === "contextube" ? "/projects/shared-context.webp" : "",
     category:p.slug === "per-aspera" ? "screenplays" : p.slug === "science-fiction-trilogy" ? "novels" : "tools",
     status:p.url ? "active" : "development", date:null, order:0

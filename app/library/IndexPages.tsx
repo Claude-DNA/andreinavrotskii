@@ -11,6 +11,7 @@ export function Card({w,ru,art=true}:{w:Entry;ru:boolean;art?:boolean}) {
     <a className="block" href={prefix + w.href} hrefLang={w.lang}>
       {art && w.art && <img loading="lazy" src={w.art} alt="" />}
       {w.section!=="projects" && <small>{w.lang==="ru" ? (ru?"На русском":"In Russian") : (ru?"На английском":"In English")}</small>}
+      {w.section==="projects" && <small>{w.status==="active" ? (ru?"Работает":"Live") : (ru?"В разработке":"In development")}</small>}
       <h3 lang={w.lang}>{w.title}{external && " ↗"}</h3>
       {w.summary && <p lang={w.lang}>{w.summary}</p>}
     </a>
@@ -43,10 +44,10 @@ export async function Writing({searchParams}:{searchParams:Query}) {
         <a key={key} href={key?"/writing?type="+key:"/writing"} aria-current={filter===key?"true":undefined}>{title}</a>)}
     </div>
     {(!filter || filter==="stories") && <>
-      <div className="filters">
-        {Object.entries({"":ru?"Все языки":"All languages",en:"English",ru:"Русский"}).map(([key,label]) =>
+      {new Set(stories.map(w=>w.lang)).size>1 && <div className="filters">
+        {Object.entries({"":ru?"Все языки":"All languages",en:ru?"Английский":"English",ru:"Русский"}).map(([key,label]) =>
           <a key={key} aria-current={key===language?"true":undefined} href={"/writing?type=stories&lang="+key}>{label}</a>)}
-      </div>
+      </div>}
       <h2><a href={seriesUrl}>{ru?"Рассказы с лунной базы":"Stories from the Lunar Base"} →</a></h2>
       <Shelf items={moon} ru={ru}/>
     </>}
@@ -92,19 +93,20 @@ export async function Learn() {
   </main>;
 }
 
+export const featuredProjects = ["claude-dna","contextube","context-cloud","life-drive"];
+
 export async function Projects() {
   const ru = await isRussianSite();
   const items = catalog(ru).filter(w=>w.section==="projects");
+  const featured = featuredProjects.flatMap(slug=>items.filter(w=>w.slug===slug));
+  const other = items.filter(w=>!featuredProjects.includes(w.slug));
   return <main className="folio">
     <h1>{ru?"Проекты":"Projects"}</h1>
-    {Object.entries({active:ru?"Действующие":"Active",development:ru?"В разработке":"In development",paused:ru?"Приостановлены":"On hold"}).map(([status,title])=>{
-      const group = items.filter(w=>w.status===status);
-      return group.length ? <section key={status}>
-        <h2>{title}</h2>
-        <Shelf items={group.filter(w=>w.category==="tools")} ru={ru}/>
-        {group.some(w=>w.category!=="tools") && <div id="creative" className="mt-6"><Shelf items={group.filter(w=>w.category!=="tools")} ru={ru}/></div>}
-      </section> : null;
-    })}
+    <Shelf items={featured} ru={ru}/>
+    <section id="other" className="scroll-mt-28">
+      <h2>{ru?"Другие проекты":"Other projects"}</h2>
+      <Shelf items={other} ru={ru}/>
+    </section>
   </main>;
 }
 

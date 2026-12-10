@@ -8,7 +8,7 @@ export default function Projects({ russian }: { russian: boolean }) {
           <span className="gold-accent">{russian ? "Мои" : "Things"}</span>{russian ? " проекты" : " I'm Building"}
         </h2>
         <div className="grid md:grid-cols-2 gap-6">
-          {projects.filter(project => !russian || project.descriptionRu).map(project => (
+          {projects.filter(project => !russian || project.summaryRu).map(project => (
             <article key={project.slug} className="reveal relative rounded-xl border border-charcoal-600/50 bg-charcoal-800/60 p-6 md:p-8 hover:border-gold-500/40">
               <h3 className="font-serif text-xl md:text-2xl text-warm-50 mb-3">
                 {russian ? project.titleRu ?? project.title : (
@@ -17,7 +17,7 @@ export default function Projects({ russian }: { russian: boolean }) {
                   </a>
                 )}
               </h3>
-              <p className="text-warm-200/70 leading-relaxed">{russian ? project.descriptionRu : project.summary}</p>
+              <p className="text-warm-200/70 leading-relaxed">{russian ? project.summaryRu : project.summary}</p>
               {russian && project.url && <a href={project.url} className="mt-4 inline-block text-sm text-gold-400 hover:underline" target="_blank" rel="noopener noreferrer">Открыть проект ↗</a>}
             </article>
           ))}
