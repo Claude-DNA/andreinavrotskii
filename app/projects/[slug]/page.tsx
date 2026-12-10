@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { englishUrl, isRussianSite } from "../../site-language";
+import { englishUrl, russianUrl, isRussianSite } from "../../site-language";
 import CloudStudioOverview from "../CloudStudioOverview";
 import ConteXtubeOverview from "../ConteXtubeOverview";
 import { projects } from "../catalog";
@@ -11,13 +11,13 @@ type Props = { params: Promise<{ slug: string }> };
 async function getProject({ params }: Props) {
   const { slug } = await params;
   const project = projects.find(item => item.slug === slug);
-  if (!project || await isRussianSite()) notFound();
+  if (!project) notFound();
   return project;
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const p = await getProject(props);
-  const url = englishUrl + "/projects/" + p.slug;
+  const url = (await isRussianSite() ? russianUrl : englishUrl) + "/projects/" + p.slug;
   const title = p.title + " — Andrei Navrotskii";
   return {
     title, description: p.summary, alternates: { canonical: url },
@@ -28,10 +28,15 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function ProjectPage(props: Props) {
   const p = await getProject(props);
+  const ru = await isRussianSite();
   return (
     <main className="max-w-3xl mx-auto px-6 py-12 md:py-20">
-      <a href="/#projects" className="text-gold-400 hover:underline">← All projects</a>
-      <article className="mt-12">
+      <a href="/projects" className="text-gold-400 hover:underline">{ru ? "← Все проекты" : "← All projects"}</a>
+      {ru && <aside className="mt-8 border-l border-gold-400 pl-4">
+        <p>{p.descriptionRu ?? (p.slug==="per-aspera" ? "Сериал о добыче льда в поясе астероидов." : "Трилогия «Путь Людей» о первом контакте и цивилизации машин.")}</p>
+        <p className="mt-2 text-gold-400">Полное описание пока доступно на английском языке.</p>
+      </aside>}
+      <article lang="en" className="mt-12">
         {p.slug === "contextube" && (
           <Image src="/projects/shared-context.webp" alt="A manuscript unfolds into luminous layers of connected ideas." width={1280} height={720} sizes="(max-width: 768px) 100vw, 720px" priority className="mb-8 w-full aspect-[2.6/1] object-cover rounded-lg" />
         )}
@@ -49,7 +54,7 @@ export default async function ProjectPage(props: Props) {
           {p.url && <a href={p.url} className="hover:underline">Visit {p.title} ↗</a>}
           {p.moonshot && <a href={p.moonshot} className="hover:underline">Original post on More Moonshots ↗</a>}
           {p.slug === "ohana" && <a href="/projects/per-aspera" className="hover:underline">Explore Ice and Metal: Per Aspera →</a>}
-          <a href="/#contact" className="hover:underline">Contact Andrei</a>
+          <a href="/contact" className="hover:underline">Contact Andrei</a>
         </footer>
       </article>
     </main>

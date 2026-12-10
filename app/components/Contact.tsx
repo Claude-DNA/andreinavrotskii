@@ -7,6 +7,9 @@ export default function Contact({ russian }: { russian: boolean }) {
     { label: "LinkedIn", href: "https://www.linkedin.com/in/andreinavrotskii/", area: "left-[11.5%] top-[52%] w-[5%] h-[12%]" },
     { label: "YouTube", href: "https://www.youtube.com/@101Artificial-Intelligence", area: "left-[6%] top-[76%] w-[67%] h-[14%]" },
   ];
+  const notes = russian
+    ? ["Главная страница","Письма и предложения о сотрудничестве","Фотографии и иллюстрации","Профессиональные контакты","Видео об искусственном интеллекте","Личные сообщения","Код и эксперименты"]
+    : ["Visit the homepage","Letters and collaboration proposals","Photos and illustrations","Professional connections","Videos about artificial intelligence","Direct messages","Code and experiments"];
   return (
     <section id="contact" className="py-24 md:py-32">
       <div className="section-container">
@@ -19,9 +22,12 @@ export default function Contact({ russian }: { russian: boolean }) {
           {links.map(link => <a key={link.href} href={link.href} aria-label={link.label}
             className={"absolute hidden rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-black sm:block " + link.area} />)}
         </div>
-        <div className="mt-4 flex max-w-3xl flex-wrap gap-x-5 text-sm text-gold-400">
-          {[...links, { label: "Telegram", href: "https://t.me/baldnewguy" }, { label: "GitHub", href: "https://github.com/Claude-DNA" }].map(link =>
-            <a key={link.href} href={link.href} className="inline-flex min-h-11 items-center hover:underline">{link.label}</a>
+        <div className="mt-8 grid max-w-3xl sm:grid-cols-2 gap-x-8">
+          {[...links, { label: "Telegram", href: "https://t.me/baldnewguy" }, { label: "GitHub", href: "https://github.com/Claude-DNA" }].map((link,i) =>
+            <a key={link.href} href={link.href} className="entry accent hover:underline">
+              {i===1 ? email : link.label}
+              <span className="block text-sm text-warm-200 mt-1">{notes[i]}</span>
+            </a>
           )}
         </div>
       </div>

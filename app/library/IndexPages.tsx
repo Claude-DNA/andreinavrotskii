@@ -1,0 +1,122 @@
+import { catalog, Entry, lunarStories, lunarCover, lunarPath, playlist, channel } from "./index";
+import { isRussianSite, englishUrl, russianUrl } from "../site-language";
+
+export type Query = Promise<Record<string,string | string[] | undefined>>;
+
+export function Card({w,ru,art=true}:{w:Entry;ru:boolean;art?:boolean}) {
+  const foreign = w.lang !== (ru ? "ru" : "en");
+  const external = w.href.startsWith("https:");
+  const prefix = foreign && !external ? (ru ? englishUrl : russianUrl) : "";
+  return <article className="entry">
+    <a className="block" href={prefix + w.href} hrefLang={w.lang}>
+      {art && w.art && <img loading="lazy" src={w.art} alt="" />}
+      {w.section!=="projects" && <small>{w.lang==="ru" ? (ru?"На русском":"In Russian") : (ru?"На английском":"In English")}</small>}
+      <h3 lang={w.lang}>{w.title}{external && " ↗"}</h3>
+      {w.summary && <p lang={w.lang}>{w.summary}</p>}
+    </a>
+    {w.forum && <a className="accent text-sm" href={w.forum}>{external ? "EA Forum ↗" : ru ? "Также на EA Forum ↗" : "Also on EA Forum ↗"}</a>}
+  </article>;
+}
+
+export function Shelf({items,ru}:{items:Entry[];ru:boolean}) {
+  return <div className="shelf">{items.map(w => <Card key={w.href} w={w} ru={ru}/>)}</div>;
+}
+
+export async function Writing({searchParams}:{searchParams:Query}) {
+  const ru = await isRussianSite();
+  const {lang,type} = await searchParams;
+  const all = catalog(ru);
+  const stories = all.filter(w => w.section==="writing");
+  const language = lang==="en" || lang==="ru" ? lang : "";
+  const filter = ["stories","novels","screenplays"].find(v => v===type) || "";
+  const selected = language ? stories.filter(w => w.lang===language) : stories;
+  const list = language && language!==(ru?"ru":"en")
+    ? catalog(language==="ru").filter(w => w.section==="writing" && w.lang===language)
+    : selected;
+  const moon = list.filter(w => w.series==="moon").sort((a,b)=>a.order-b.order);
+  const creative = all.filter(w => w.section==="projects" && w.category!=="tools" && (!filter || w.category===filter));
+  const seriesUrl = language && language!==(ru?"ru":"en") ? (ru ? englishUrl : russianUrl)+lunarPath : lunarPath;
+  return <main className="folio">
+    <h1>{ru?"Литература и сценарии":"Writing"}</h1>
+    <div className="filters">
+      {Object.entries({"":ru?"Все произведения":"All works",stories:ru?"Рассказы":"Short stories",novels:ru?"Романы":"Novels",screenplays:ru?"Сценарии":"Screenplays"}).map(([key,title]) =>
+        <a key={key} href={key?"/writing?type="+key:"/writing"} aria-current={filter===key?"true":undefined}>{title}</a>)}
+    </div>
+    {(!filter || filter==="stories") && <>
+      <div className="filters">
+        {Object.entries({"":ru?"Все языки":"All languages",en:"English",ru:"Русский"}).map(([key,label]) =>
+          <a key={key} aria-current={key===language?"true":undefined} href={"/writing?type=stories&lang="+key}>{label}</a>)}
+      </div>
+      <h2><a href={seriesUrl}>{ru?"Рассказы с лунной базы":"Stories from the Lunar Base"} →</a></h2>
+      <Shelf items={moon} ru={ru}/>
+    </>}
+    {creative.length>0 && <section>
+      <h2>{ru?"В работе":"In progress"}</h2>
+      {creative.map(w => <div key={w.slug}>
+        <Card w={w} ru={ru}/>
+        {w.category==="novels" && <ol className="border-l border-gold-400 pl-5 space-y-3 mb-8">
+          {(ru ? ["Путь Людей · Первый контакт","Нация ИИ · Цивилизация машин","Пена на песке · Истоки тысячелетней войны"] :
+            ["The Path of People · First contact","AI Nation · A civilization of machines","Foam on the Sand · The origins of a thousand-year war"]).map((title,i)=>
+              <li key={title}>{i+1}. {title}</li>)}
+        </ol>}
+      </div>)}
+    </section>}
+    {(!filter || filter==="stories") && <>
+      <h2>{ru?"Отдельные рассказы":"Standalone stories"}</h2>
+      <Shelf items={list.filter(w=>!w.series)} ru={ru}/>
+    </>}
+  </main>;
+}
+
+export async function Essays({searchParams}:{searchParams:Query}) {
+  const ru = await isRussianSite();
+  const {topic} = await searchParams;
+  const topics = {"":ru?"Все эссе":"All essays",alignment:ru?"Согласование ИИ":"AI alignment",treaty:ru?"Мирный договор":"Peace Treaty Architecture",society:ru?"Общество и будущее":"Society & future"};
+  const selected = Object.keys(topics).find(k=>k===topic) || "";
+  const items = catalog(ru).filter(w=>w.section==="essays" && (!selected || w.category===selected)).sort((a,b)=>a.order-b.order);
+  return <main className="folio">
+    <h1>{ru?"Эссе":"Essays"}</h1>
+    <div className="filters">{Object.entries(topics).map(([k,v])=>
+      <a key={k} aria-current={selected===k?"true":undefined} href={k?"/essays?topic="+k:"/essays"}>{v}</a>)}</div>
+    <div className="max-w-3xl">{items.map(w=><Card key={w.slug} w={w} ru={ru}/>)}</div>
+    <a href="/projects/claude-dna" className="accent">Claude DNA →</a>
+  </main>;
+}
+
+export async function Learn() {
+  const ru = await isRussianSite();
+  const items = catalog(ru).filter(w=>w.section==="learn").sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  return <main className="folio"><h1>{ru?"Познавательные статьи":"Educational articles"}</h1>
+    <div className="filters"><a href={playlist}>{ru?"Плейлист AI 101":"AI 101 playlist"} ↗</a><a href={channel}>YouTube ↗</a></div>
+    <div className="max-w-3xl">{items.map(w=><Card key={w.slug} w={w} ru={ru}/>)}</div>
+  </main>;
+}
+
+export async function Projects() {
+  const ru = await isRussianSite();
+  const items = catalog(ru).filter(w=>w.section==="projects");
+  return <main className="folio">
+    <h1>{ru?"Проекты":"Projects"}</h1>
+    {Object.entries({active:ru?"Действующие":"Active",development:ru?"В разработке":"In development",paused:ru?"Приостановлены":"On hold"}).map(([status,title])=>{
+      const group = items.filter(w=>w.status===status);
+      return group.length ? <section key={status}>
+        <h2>{title}</h2>
+        <Shelf items={group.filter(w=>w.category==="tools")} ru={ru}/>
+        {group.some(w=>w.category!=="tools") && <div id="creative" className="mt-6"><Shelf items={group.filter(w=>w.category!=="tools")} ru={ru}/></div>}
+      </section> : null;
+    })}
+  </main>;
+}
+
+export async function LunarBase() {
+  const ru = await isRussianSite();
+  const stories = lunarStories(ru);
+  return <main className="folio">
+    <a className="accent" href="/writing">{ru?"← Все произведения":"← Writing"}</a>
+    <h1 className="pt-8">{ru?"Рассказы с лунной базы":"Stories from the Lunar Base"}</h1>
+    <img className="cover" src={lunarCover} alt=""/>
+    <p>{ru?"Шон и Элвис работают механиками на лунной базе. Когда звучит сирена, им первым приходится выяснять, что на этот раз пошло не так.":"Shawn and Elvis keep the lunar base running. When the sirens sound, the two mechanics get to find out what went wrong this time."}</p>
+    <h2>{ru?"Порядок чтения":"Reading order"}</h2>
+    <Shelf items={stories} ru={ru}/>
+  </main>;
+}

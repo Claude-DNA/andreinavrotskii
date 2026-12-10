@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import { englishUrl, russianUrl, isRussianSite } from "./site-language";
+import Navigation from "./components/Navigation";
+import Footer from "./components/Footer";
 import "./globals.css";
+import "./publication.css";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -69,9 +72,14 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const russian = await isRussianSite();
   return (
-    <html lang={(await isRussianSite()) ? "ru" : "en"} className={`${playfair.variable} ${inter.variable}`}>
-      <body className="antialiased">{children}</body>
+    <html lang={russian ? "ru" : "en"} className={`${playfair.variable} ${inter.variable}`}>
+      <body className="antialiased"> 
+        <Navigation russian={russian} />
+        {children}
+        <Footer russian={russian} />
+      </body>
     </html>
   );
 }
