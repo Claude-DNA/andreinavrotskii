@@ -17,14 +17,17 @@ export const leather: Photo[] = [
 ];
 
 export const design3d: Photo[] = [
-  { file: "croft-house", width: 1190, height: 796, en: "Croft House, Australia: a minimalist country house by James Stockwell Architects, visualised from photographs", ru: "Croft House, Австралия: минималистичный загородный дом по проекту James Stockwell Architects, визуализация по фотографиям" },
-  { file: "manukau-station", width: 1190, height: 792, en: "Manukau railway station, New Zealand, modelled for ARCHI.Teach Graphic School", ru: "Железнодорожная станция Манукау, Новая Зеландия. Модель для ARCHI.Teach Graphic School" },
+  { file: "croft-house", width: 1800, height: 1201, en: "Croft House, Australia: a minimalist country house by James Stockwell Architects, visualised from photographs", ru: "Croft House, Австралия: минималистичный загородный дом по проекту James Stockwell Architects, визуализация по фотографиям" },
+  { file: "manukau-station", width: 1280, height: 848, en: "Manukau railway station, New Zealand, modelled for ARCHI.Teach Graphic School", ru: "Железнодорожная станция Манукау, Новая Зеландия. Модель для ARCHI.Teach Graphic School" },
   { file: "villa-pool", width: 835, height: 668, en: "Private villa in Los Angeles, from the architectural project", ru: "Частная вилла в Лос-Анджелесе по архитектурному проекту" },
   { file: "villa-marina", width: 1190, height: 745, en: "Private villa on the water, from the architectural project", ru: "Частная вилла у воды по архитектурному проекту" },
-  { file: "interior-white", width: 1190, height: 794, en: "White interior, based on a design by Anh Thi Ly", ru: "Белый интерьер по дизайну Anh Thi Ly" },
+  { file: "interior-white", width: 1800, height: 1200, en: "White interior, based on a design by Anh Thi Ly", ru: "Белый интерьер по дизайну Anh Thi Ly" },
   { file: "interior-fireplace", width: 935, height: 1245, en: "Interior with a tiled fireplace", ru: "Интерьер с изразцовым камином" },
+  { file: "tiled-stove", width: 1800, height: 1260, en: "Tiled stove and hearth with hand-painted tiles", ru: "Изразцовая печь с расписными изразцами" },
+  { file: "tiles-detail", width: 959, height: 1280, en: "Tiled fireplace, close-up", ru: "Изразцовый камин крупным планом" },
   { file: "zbrush", width: 1154, height: 1346, en: "Sculpted models in ZBrush", ru: "Скульптинг в ZBrush" },
   { file: "jewelry", width: 432, height: 434, en: "Bracelet modelled for visualisation and 3D printing", ru: "Браслет, смоделированный для визуализации и 3D-печати" },
+  { file: "workspace", width: 1600, height: 994, en: "My workstation", ru: "Моё рабочее место" },
 ];
 
 export const dreams: Photo[] = [
