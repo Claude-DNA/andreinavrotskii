@@ -22,7 +22,7 @@
     "section": "writing",
     "lang": "ru",
     "title": "Все живое",
-    "art": "",
+    "art": "/reading/vse-zhivoe.webp",
     "date": null,
     "order": 0
   },
@@ -31,7 +31,7 @@
     "section": "writing",
     "lang": "ru",
     "title": "Капель",
-    "art": "",
+    "art": "/reading/kapel.webp",
     "date": null,
     "order": 0
   },
@@ -67,7 +67,7 @@
     "section": "writing",
     "lang": "ru",
     "title": "Букет цветов с далекой планеты",
-    "art": "",
+    "art": "/reading/buket-tsvetov.webp",
     "date": null,
     "order": 0
   },
@@ -85,7 +85,7 @@
     "section": "writing",
     "lang": "ru",
     "title": "Конкурс научных проектов",
-    "art": "",
+    "art": "/reading/zerkalny-koridor.webp",
     "date": null,
     "order": 0
   },
