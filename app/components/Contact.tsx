@@ -3,7 +3,7 @@ import ContactForm from "./ContactForm";
 export default function Contact({ russian }: { russian: boolean }) {
   const email = "andreinavrotskii101@gmail.com";
   // Shown in two rows: YouTube | X, LinkedIn | Instagram. Set xUrl to Andrei's X profile to show the X card.
-  const xUrl = "";
+  const xUrl = "https://x.com/AndreiNavrotski";
   const youtube = { label: "YouTube", text: "YouTube", href: "https://www.youtube.com/@101Artificial-Intelligence", area: "left-[6%] top-[76%] w-[67%] h-[14%]",
       note: russian ? "Видео об искусственном интеллекте" : "Videos about artificial intelligence" };
   const x = { label: "X", text: "X", href: xUrl, area: "",

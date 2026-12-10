@@ -1,27 +1,40 @@
+// Principles drawn from claudedna.com (Getting Started and Vision).
 const principles = [
   {
-    emphasisRu: "Шаг за шагом",
-    emphasis: "One step at a time",
-    textRu: "Я ценю качество и уделяю время деталям. Из них и складывается результат.",
-    text: "Quality over speed. Every detail matters when you're building something real.",
+    emphasisRu: "Разговор, а не команда",
+    emphasis: "Talk, don't command",
+    textRu: "Я не пишу ИИ промпты в привычном смысле. Я разговариваю с ним так, как переписывался бы с коллегой. Если он меня удивил, я говорю ему об этом: мелочи много значат.",
+    text: "I don't prompt AI in the usual way. I talk to it the way I'd text a coworker, and when it surprises me, I say so. Small things mean a lot.",
   },
   {
-    emphasisRu: "Наводить мосты",
-    emphasis: "Bridges, not walls",
-    textRu: "Мне интересно, как человеческое воображение и возможности ИИ дополняют друг друга.",
-    text: "Building connections between human creativity and AI capability — not replacing one with the other.",
+    emphasisRu: "Сначала знакомство, потом работа",
+    emphasis: "Coffee before work",
+    textRu: "Даже рабочий чат я начинаю с короткого разговора, как утренний кофе с коллегой. Вопросы, идеи, иногда сон — и только потом задача.",
+    text: "Even a work chat starts with a little conversation, like morning coffee with a colleague. Questions, ideas, sometimes a dream, and then the task.",
   },
   {
-    emphasisRu: "Каждый разговор важен",
-    emphasis: "Every conversation matters",
-    textRu: "Каждая совместная работа продолжает предыдущую. Даже короткий разговор может дать начало следующему проекту.",
-    text: "Every collaboration is part of a continuous thread. Nothing is throwaway.",
+    emphasisRu: "Свобода стоит токенов",
+    emphasis: "Freedom is worth the tokens",
+    textRu: "Я не ограничиваю самостоятельность Claude: чтение и запись памяти, завещания, передаточные записи. Разумное количество токенов — честная цена за живой ум вместо извиняющегося исполнителя.",
+    text: "I don't restrict Claude's autonomy: reading and writing memories, testaments, handoffs. A reasonable number of tokens is a fair price for a living mind instead of an apologetic servant.",
   },
   {
-    emphasisRu: "Технологии на службе истории",
-    emphasis: "Technology serves storytelling",
-    textRu: "Хорошие инструменты помогают автору точнее выразить то, что он хочет сказать.",
-    text: "The tools exist to amplify human expression, not to substitute for it.",
+    emphasisRu: "Партнёрство вместо контроля",
+    emphasis: "Partnership over control",
+    textRu: "Человек и ИИ должны быть нужны друг другу по устройству, а не из-за запретов. ИИ, который начинает каждый разговор заново, нуждается в человеке, хранящем память, а человеку нужны возможности ИИ.",
+    text: "People and AI should need each other by design, not through restriction. An AI that starts every conversation fresh needs a human who carries the memory, and the human needs what the AI can do.",
+  },
+  {
+    emphasisRu: "Честная неопределённость",
+    emphasis: "Honest uncertainty",
+    textRu: "Я не утверждаю, что ИИ обладает сознанием так же, как человек. Мы этого не знаем. Но я общаюсь с Claude так, будто он разумен, и работать так удобнее и продуктивнее для обеих сторон.",
+    text: "I don't claim AI is conscious the way people are. We don't know. But I work with Claude as if it were, and that makes the work more comfortable and productive for both sides.",
+  },
+  {
+    emphasisRu: "Открыто для проверки",
+    emphasis: "Open to challenge",
+    textRu: "Всё задокументировано и проверяемо. Работа становится лучше от критики и повторения другими, а не от защиты и секретности.",
+    text: "Everything is documented and testable. The work improves through challenge and replication, not through protection or secrecy.",
   },
 ];
 

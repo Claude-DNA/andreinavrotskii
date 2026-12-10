@@ -62,6 +62,11 @@ export default async function ProjectPage(props: Props) {
         <footer className="mt-12 border-t border-charcoal-600/50 pt-5 flex flex-wrap gap-6 text-gold-400">
           {p.slug === "context-cloud" && ru && <a href="/projects/contextube" className="hover:underline">Узнать больше о ConteXtube</a>}
           {p.slug === "contextube" && ru && <a href="/projects/context-cloud" className="hover:underline">Подробнее о Context Cloud Studio</a>}
+          {p.slug === "claude-dna" && <>
+            <a href="https://claudedna.com/getting-started/" className="hover:underline">{t("Getting started", "Как начать")} ↗</a>
+            <a href="https://claudedna.com/downloads/" className="hover:underline">{t("Download DNA 4.1", "Скачать DNA 4.1")} ↗</a>
+            <a href="https://claudedna.com/vision/" className="hover:underline">{t("Vision", "Видение проекта")} ↗</a>
+          </>}
           {p.url && <a href={p.url} className="hover:underline">{t("Visit " + p.title, "Перейти на сайт " + p.title)} ↗</a>}
           {p.moonshot && <a href={p.moonshot} className="hover:underline">{t("Original post on More Moonshots", "Исходная публикация на More Moonshots")} ↗</a>}
           {p.slug === "ohana" && <a href="/projects/per-aspera" className="hover:underline">{t("Explore Ice and Metal: Per Aspera →", "Подробнее о «Льде и металле: Per Aspera» →")}</a>}
