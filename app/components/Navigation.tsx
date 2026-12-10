@@ -24,7 +24,8 @@ export default function Navigation({ russian: ru }: { russian: boolean }) {
     ["/craft",t("Craft","Ремесло"),[
       ["/craft#dolls",t("Portrait dolls","Портретные куклы")],
       ["/craft#leather",t("Leatherwork","Изделия из кожи")],
-      ["/craft#candles",t("Carved candles","Резные свечи")]]],
+      ["/craft#candles",t("Carved candles","Резные свечи")],
+      ["/craft#design",t("3D design","3D-дизайн")]]],
     ["/projects",t("Projects","Проекты"),[
       ["/projects",t("All projects","Все проекты")],
       ...["claude-dna","contextube","context-cloud","life-drive"].flatMap(slug => projects.filter(w => w.slug === slug))

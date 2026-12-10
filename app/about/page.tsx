@@ -10,10 +10,12 @@ export default async function Page() {
   const timeline = ru ? [
     ["Ремесло","Мастерская портретной куклы, работа с кожей и резные свечи."],
     ["Управление","Более пятнадцати лет в руководящих должностях. Две компании и два региональных филиала с нуля."],
+    ["3D-дизайн","2016–2022. Модели украшений для американской ювелирной компании, визуализация архитектуры и интерьеров, кураторство в онлайн-школе ARCHI.Teach Graphic School."],
     ["Сегодня","Работа в крупной производственной компании. Рассказы, исследования ИИ и совместная работа с ИИ над прототипами."]
   ] : [
     ["Craft","A portrait doll studio, leatherwork and carved candles."],
     ["Management","Over fifteen years in leadership, including launching and running two companies and two regional branches."],
+    ["3D design","2016–2022. Jewellery models for an American jewellery company, architectural and interior visualisation, and supervising students at ARCHI.Teach Graphic School."],
     ["Today","Work at a large manufacturing company. Fiction, independent AI research and building prototypes with AI."]
   ];
   return <main className="bio">

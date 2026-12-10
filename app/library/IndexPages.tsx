@@ -1,5 +1,5 @@
 import Gallery from "../components/Gallery";
-import { leather, gallery } from "./media";
+import { leather, design3d, gallery } from "./media";
 import { catalog, Entry, lunarStories, lunarCover, lunarPath, playlist, channel } from "./index";
 import { isRussianSite, englishUrl, russianUrl } from "../site-language";
 
@@ -107,6 +107,12 @@ export async function Craft() {
     ["dolls", t("Portrait dolls","Портретные куклы"), t("Dolls that capture the likeness of a real person, made in my own portrait doll studio.","Куклы, передающие черты конкретного человека. Их создавала моя мастерская портретной куклы.")],
     ["leather", t("Leatherwork","Изделия из кожи"), t("Wallets, covers and card holders made by hand, with tooled relief, hand painting and hand stitching.","Кошельки, обложки и картхолдеры ручной работы: рельефное тиснение, роспись и ручной шов.")],
     ["candles", t("Carved candles","Резные свечи"), t("Candles carved by hand.","Свечи, вырезанные вручную.")],
+    ["design", t("3D design","3D-дизайн"), t("From 2016 to 2022 I worked as a freelance 3D artist. I built jewellery models for an American jewellery company, for visualisation and 3D-printed casting moulds. I made architectural and interior visualisations for clients and architecture studios. For three years I supervised groups of students at ARCHI.Teach Graphic School in New Zealand as they learned 3ds Max and Unreal Engine 4.","С 2016 по 2022 год я работал фрилансером в 3D. Создавал модели украшений для американской ювелирной компании — для визуализации и 3D-печати литейных форм. Делал визуализации архитектуры и интерьеров для заказчиков и архитектурных студий. Три года курировал группы студентов новозеландской онлайн-школы ARCHI.Teach Graphic School, которые осваивали 3ds Max и Unreal Engine 4.")],
+  ];
+  const links3d = [
+    ["https://drive.google.com/drive/folders/1a_vfr0zkpADTyIS0Xm_jBpP-li0Cqiw-?usp=sharing", t("Portfolio on Google Drive","Портфолио на Google Диске")],
+    ["https://youtube.com/playlist?list=PLSE6AxWnsFcjWIiPkw9Klq3axqkEi5OXK", t("Interior pipelines on YouTube","Интерьеры: процесс работы на YouTube")],
+    ["https://youtube.com/playlist?list=PLSE6AxWnsFciJZOWD82PZfEWs85wzjLAF", t("Exterior pipelines on YouTube","Экстерьеры: процесс работы на YouTube")],
   ];
   return <main className="folio">
     <h1>{t("Craft","Ремесло")}</h1>
@@ -114,7 +120,12 @@ export async function Craft() {
     {crafts.map(([id,title,copy]) => <section key={id} id={id} className="scroll-mt-28 mt-12">
       <h2>{title}</h2>
       <p className="max-w-2xl">{copy}</p>
+      {id==="design" && <>
+        <p className="mt-3 max-w-2xl text-sm text-warm-200/80">{t("Software","Программы")}: 3ds Max, Corona Renderer, V-Ray, Arnold, AutoCAD, Rhinoceros, Fusion 360, Unreal Engine 4, ZBrush, Adobe Photoshop.</p>
+        <div className="filters mt-4">{links3d.map(([href,label]) => <a key={href} href={href}>{label} ↗</a>)}</div>
+      </>}
       {id==="leather" ? <Gallery items={gallery(leather,"/craft/leather/",ru)} label={title}/> :
+       id==="design" ? <Gallery items={gallery(design3d,"/craft/3d/",ru)} label={title}/> :
         <p className="mt-3 text-sm text-warm-200/60">{t("Photos coming soon.","Фотографии скоро появятся.")}</p>}
     </section>)}
   </main>;
