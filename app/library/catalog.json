@@ -154,5 +154,53 @@
     "title": "Как работает искусственный интеллект и чего не понимают даже его создатели",
     "art": "/reading/child-in-the-library.webp",
     "playlist": "https://youtube.com/playlist?list=PLSO4ryZtCcXg&si=v5sqHjx3xW3ZBKQm"
+  },
+  {
+    "slug": "another-day-at-the-office",
+    "section": "writing",
+    "lang": "en",
+    "title": "Another Day at the Office",
+    "art": "/reading/another-day-at-the-office.webp",
+    "series": "moon"
+  },
+  {
+    "slug": "another-day-at-the-office",
+    "section": "writing",
+    "lang": "ru",
+    "title": "Очередной день в офисе",
+    "art": "/reading/another-day-at-the-office.webp",
+    "series": "moon"
+  },
+  {
+    "slug": "martians",
+    "section": "writing",
+    "lang": "en",
+    "title": "Martians",
+    "art": "/reading/martians.webp",
+    "series": "moon"
+  },
+  {
+    "slug": "martians",
+    "section": "writing",
+    "lang": "ru",
+    "title": "Марсиане",
+    "art": "/reading/martians.webp",
+    "series": "moon"
+  },
+  {
+    "slug": "the-launch",
+    "section": "writing",
+    "lang": "en",
+    "title": "The Launch",
+    "art": "/reading/the-launch.webp",
+    "series": "moon"
+  },
+  {
+    "slug": "the-launch",
+    "section": "writing",
+    "lang": "ru",
+    "title": "Запуск",
+    "art": "/reading/the-launch.webp",
+    "series": "moon"
   }
 ]
