@@ -2,9 +2,9 @@ html { scroll-padding-top: 6rem; }
 body { --ink:#f7f1e6; --gold:#e4bc75; --line:#ffffff24; --muted:#bdb9b4; }
 .mast { position:sticky; top:0; z-index:50; background:#111117f7; border-bottom:1px solid var(--line); }
 .bar,.menu,.groupNav { display:flex; align-items:center; }
-.bar { max-width:none; margin:0; padding:0 clamp(1rem,3vw,2.5rem); min-height:4.5rem; justify-content:space-between; gap:1.5rem; }
+.bar { max-width:66rem; margin:auto; padding:0 1.5rem; min-height:4.5rem; justify-content:space-between; gap:1.5rem; }
 .monogram { font:italic 1.75rem var(--font-playfair),serif; color:var(--gold); }
-.menu { gap:clamp(.7rem,1.6vw,2rem); }
+.menu { gap:clamp(.6rem,1.4vw,1.6rem); }
 .groupNav { position:relative; font-size:.94rem; min-height:4.5rem; }
 .groupNav button { padding:10px 6px 16px; color:var(--gold); }
 .mast a:hover,.mast [aria-current],.switch,.folio a:hover,.accent { color:var(--gold); }
