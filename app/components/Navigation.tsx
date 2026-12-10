@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { catalog, channel, lunarCover, lunarPath, playlist } from "../library";
+import { catalog, lunarCover, lunarPath } from "../library";
 
 export default function Navigation({ russian: ru }: { russian: boolean }) {
   const path = usePathname();
@@ -34,10 +34,9 @@ export default function Navigation({ russian: ru }: { russian: boolean }) {
       ["/projects#other",t("Other projects","Другие проекты")]]],
     ["/articles",t("Articles","Статьи"),[
       ["/articles",t("All articles","Все статьи")],
-      ["/articles#essays",t("Essays","Эссе")],
-      ["/articles#learn",t("Educational articles","Познавательные статьи")],
-      [playlist || "/articles#learn",t("AI 101 playlist","Плейлист AI 101")],
-      [channel,t("YouTube channel","Канал на YouTube")]]],
+      ["/articles/essays",t("Essays","Эссе")],
+      ["/articles/learn",t("Educational articles","Познавательные статьи")],
+      ["/articles/videos",t("Videos","Видео")]]],
     ["/about",t("About","Обо мне"),[
       ["/about",t("Biography","Биография")],
       ["/about#philosophy",t("How I work","Как я работаю")],
@@ -47,8 +46,8 @@ export default function Navigation({ russian: ru }: { russian: boolean }) {
   useEffect(() => {
     function update() {
       const legacy:Record<string,string> = {
-        "#writing":"/writing", "#projects":"/projects", "#essays":"/articles#essays",
-        "#learn":"/articles#learn", "#craft":"/craft", "#about":"/about", "#contact":"/contact",
+        "#writing":"/writing", "#projects":"/projects", "#essays":"/articles/essays",
+        "#learn":"/articles/learn", "#craft":"/craft", "#about":"/about", "#contact":"/contact",
         "#philosophy":"/about#philosophy", "#lunar-stories":lunarPath
       };
       const target = legacy[location.hash];

@@ -1,7 +1,7 @@
 import Gallery from "../components/Gallery";
 import { gallery } from "./media";
 import { crafts, hasPage, Craft } from "./crafts";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { catalog, Entry, lunarStories, lunarCover, lunarPath, playlist, channel } from "./index";
 import { isRussianSite, englishUrl, russianUrl } from "../site-language";
 
@@ -75,31 +75,91 @@ export async function Writing({searchParams}:{searchParams:Query}) {
   </main>;
 }
 
-export async function Articles({searchParams}:{searchParams:Query}) {
+const essayTopics = (ru:boolean) => ({"":ru?"Все эссе":"All essays",alignment:ru?"Согласование ИИ":"AI alignment",treaty:ru?"Мирный договор":"Peace Treaty Architecture",society:ru?"Общество и будущее":"Society & future"});
+const playlistId = "PLSO4ryZtCcXg";
+
+function ArticlesBack({ru}:{ru:boolean}) {
+  return <a className="accent" href="/articles">{ru?"← Статьи":"← Articles"}</a>;
+}
+
+export async function ArticlesHub({searchParams}:{searchParams:Query}) {
   const ru = await isRussianSite();
   const {topic} = await searchParams;
-  const topics = {"":ru?"Все эссе":"All essays",alignment:ru?"Согласование ИИ":"AI alignment",treaty:ru?"Мирный договор":"Peace Treaty Architecture",society:ru?"Общество и будущее":"Society & future"};
-  const selected = Object.keys(topics).find(k=>k===topic) || "";
+  if (typeof topic === "string") redirect("/articles/essays?topic=" + encodeURIComponent(topic));
   const all = catalog(ru);
-  const essays = all.filter(w=>w.section==="essays" && (!selected || w.category===selected)).sort((a,b)=>a.order-b.order);
-  const learn = all.filter(w=>w.section==="learn").sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  const count = (section:string) => all.filter(w=>w.section===section).length;
+  const doors = [
+    {href:"/articles/essays", title:ru?"Эссе":"Essays", total:count("essays"),
+     text:ru?"Размышления о будущем человека и ИИ: согласование, архитектура мирного договора, работа и смысл в мире, где ИИ умеет всё.":"Thinking about the future of people and AI: alignment, Peace Treaty Architecture, and work and meaning in a world where AI can do everything."},
+    {href:"/articles/learn", title:ru?"Познавательные статьи":"Educational articles", total:count("learn"),
+     text:ru?"Простые объяснения того, как устроен ИИ: как модель выбирает следующее слово и чему она научилась до нашего первого вопроса.":"Plain explanations of how AI works: how a model picks its next word and what it learned before we ask our first question."},
+    {href:"/articles/videos", title:ru?"Видео":"Videos", total:null,
+     text:ru?"Видеосерия «Как на самом деле работает ИИ» и канал 101 Artificial Intelligence на YouTube.":"The video series How AI Really Works and the 101 Artificial Intelligence channel on YouTube."},
+  ];
   return <main className="folio">
     <h1>{ru?"Статьи":"Articles"}</h1>
-    <div className="filters">
-      <a href="#essays">{ru?"Эссе":"Essays"}</a>
-      <a href="#learn">{ru?"Познавательные статьи":"Educational articles"}</a>
-    </div>
-    <section id="essays" className="scroll-mt-28">
-      <h2>{ru?"Эссе":"Essays"}</h2>
-      <div className="filters">{Object.entries(topics).map(([k,v])=>
-        <a key={k} aria-current={selected===k?"true":undefined} href={(k?"/articles?topic="+k:"/articles")+"#essays"}>{v}</a>)}</div>
-      <div className="max-w-3xl">{essays.map(w=><Card key={w.slug} w={w} ru={ru}/>)}</div>
-      <a href="/projects/claude-dna" className="accent">Claude DNA →</a>
+    <p className="max-w-2xl">{ru?"Выберите, с чего начать.":"Choose where to start."}</p>
+    <div className="fork">{doors.map(d =>
+      <a key={d.href} href={d.href}>
+        <span className="headline">{d.title}</span>{d.total!==null && <sup>{d.total}</sup>}
+        <p>{d.text}</p>
+        <span className="accent">{ru?"Открыть →":"Open →"}</span>
+      </a>)}</div>
+  </main>;
+}
+
+export async function Essays({searchParams}:{searchParams:Query}) {
+  const ru = await isRussianSite();
+  const {topic} = await searchParams;
+  const topics = essayTopics(ru);
+  const selected = Object.keys(topics).find(k=>k===topic) || "";
+  const essays = catalog(ru).filter(w=>w.section==="essays" && (!selected || w.category===selected)).sort((a,b)=>a.order-b.order);
+  return <main className="folio">
+    <ArticlesBack ru={ru}/>
+    <h1 className="pt-8">{ru?"Эссе":"Essays"}</h1>
+    <p className="max-w-2xl">{ru?"Размышления о будущем человека и ИИ. Некоторые эссе также опубликованы на EA Forum.":"Thinking about the future of people and AI. Some essays are also published on the EA Forum."}</p>
+    <div className="filters">{Object.entries(topics).map(([k,v])=>
+      <a key={k} aria-current={selected===k?"true":undefined} href={k?"/articles/essays?topic="+k:"/articles/essays"}>{v}</a>)}</div>
+    <div className="max-w-3xl">{essays.map(w=><Card key={w.slug} w={w} ru={ru}/>)}</div>
+    <a href="/projects/claude-dna" className="accent">Claude DNA →</a>
+  </main>;
+}
+
+export async function Learn() {
+  const ru = await isRussianSite();
+  const learn = catalog(ru).filter(w=>w.section==="learn").sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  return <main className="folio">
+    <ArticlesBack ru={ru}/>
+    <h1 className="pt-8">{ru?"Познавательные статьи":"Educational articles"}</h1>
+    <p className="max-w-2xl">{ru?"Простые объяснения того, как устроен искусственный интеллект. К статьям есть видео.":"Plain explanations of how artificial intelligence works, with videos to go with them."}</p>
+    <div className="max-w-3xl">{learn.map(w=><Card key={w.slug} w={w} ru={ru}/>)}</div>
+    <a href="/articles/videos" className="accent">{ru?"Смотреть видео →":"Watch the videos →"}</a>
+  </main>;
+}
+
+export async function Videos() {
+  const ru = await isRussianSite();
+  return <main className="folio">
+    <ArticlesBack ru={ru}/>
+    <h1 className="pt-8">{ru?"Видео":"Videos"}</h1>
+    <section>
+      <h2>{ru?"Как на самом деле работает ИИ":"How AI Really Works"}</h2>
+      <p className="max-w-2xl">{ru?"Четыре видео простым языком: токены и предсказание следующего слова, обучение, память и ошибки.":"Four videos in plain language: tokens and next-token prediction, training, memory and mistakes."}</p>
+      <div className="mt-6 aspect-video w-full max-w-3xl overflow-hidden rounded-lg">
+        <iframe className="h-full w-full" src={"https://www.youtube-nocookie.com/embed/videoseries?list=" + playlistId}
+          title={ru?"Плейлист «Как на самом деле работает ИИ»":"How AI Really Works playlist"} loading="lazy"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen />
+      </div>
+      <div className="filters"><a href={playlist}>{ru?"Открыть плейлист на YouTube":"Open the playlist on YouTube"} ↗</a><a href={channel}>{ru?"Канал 101 Artificial Intelligence":"101 Artificial Intelligence channel"} ↗</a></div>
+      <a href="/learn/how-language-models-work" className="accent">{ru?"Прочитать статью к видео →":"Read the article that goes with it →"}</a>
     </section>
-    <section id="learn" className="scroll-mt-28 mt-16">
-      <h2>{ru?"Познавательные статьи":"Educational articles"}</h2>
-      <div className="filters"><a href={playlist}>{ru?"Плейлист AI 101":"AI 101 playlist"} ↗</a><a href={channel}>YouTube ↗</a></div>
-      <div className="max-w-3xl">{learn.map(w=><Card key={w.slug} w={w} ru={ru}/>)}</div>
+    <section className="mt-12">
+      <h2>{ru?"3D: процесс работы":"3D pipelines"}</h2>
+      <p className="max-w-2xl">{ru?"Как я строю интерьеры и экстерьеры в 3ds Max — от модели до готовой визуализации.":"How I build interiors and exteriors in 3ds Max, from model to finished render."}</p>
+      <div className="filters">
+        <a href="https://youtube.com/playlist?list=PLSE6AxWnsFcjWIiPkw9Klq3axqkEi5OXK">{ru?"Интерьеры":"Interiors"} ↗</a>
+        <a href="https://youtube.com/playlist?list=PLSE6AxWnsFciJZOWD82PZfEWs85wzjLAF">{ru?"Экстерьеры":"Exteriors"} ↗</a>
+      </div>
     </section>
   </main>;
 }

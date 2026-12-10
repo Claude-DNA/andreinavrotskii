@@ -74,3 +74,12 @@ a[href^="http"]:not([href*="andreinavrotskii.com"]):hover { color:var(--ext); te
 .entry a.block[href^="http"]:not([href*="andreinavrotskii.com"]) { color:inherit; }
 .entry a.block[href^="http"]:not([href*="andreinavrotskii.com"]) h3 { color:var(--ext); }
 .entry a.block[href^="http"]:not([href*="andreinavrotskii.com"]) p { color:var(--muted); }
+
+/* Articles fork: three large doors */
+.fork { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; margin-top:2rem; }
+.fork a { display:flex; flex-direction:column; gap:.4rem; background:#ffffff06; border:1px solid var(--line); border-top:2px solid var(--gold); border-radius:.6rem; padding:1.5rem 1.3rem; }
+.fork a:hover { background:#e4bc7510; }
+.fork .headline { font-size:1.6rem; }
+.fork sup { color:var(--gold); margin-left:.4rem; }
+.fork p { flex:1; }
+@media(max-width:800px) { .fork { grid-template-columns:1fr; } }
