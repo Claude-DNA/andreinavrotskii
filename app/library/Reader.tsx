@@ -14,7 +14,8 @@ async function edition(section: Section, slug: string) {
 export async function readerMetadata(section: Section, slug: string): Promise<Metadata> {
   const w = await edition(section, slug);
   const url = (w.lang === "ru" ? russianUrl : englishUrl) + "/" + section + "/" + slug;
-  const images = w.art ? [w.art] : [];
+  // Facebook ignores WebP previews, so share cards use the JPG copy of each illustration.
+  const images = w.art ? [w.art.replace(/\.webp$/, ".jpg")] : [];
   return { title: w.title, alternates: { canonical: url },
     openGraph: { title: w.title, url, type: "article", images },
     twitter: { card: "summary_large_image", title: w.title, images, creator: "@AndreiNavrotski" } };
