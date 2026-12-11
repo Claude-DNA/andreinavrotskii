@@ -14,7 +14,10 @@ async function edition(section: Section, slug: string) {
 export async function readerMetadata(section: Section, slug: string): Promise<Metadata> {
   const w = await edition(section, slug);
   const url = (w.lang === "ru" ? russianUrl : englishUrl) + "/" + section + "/" + slug;
-  return { title: w.title, alternates: { canonical: url }, openGraph: { title: w.title, url, type: "article", images: w.art ? [w.art] : [] } };
+  const images = w.art ? [w.art] : [];
+  return { title: w.title, alternates: { canonical: url },
+    openGraph: { title: w.title, url, type: "article", images },
+    twitter: { card: "summary_large_image", title: w.title, images, creator: "@AndreiNavrotski" } };
 }
 export async function Reader({section, slug}: {section: Section; slug: string}) {
   const w = await edition(section, slug);

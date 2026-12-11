@@ -63,7 +63,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       images: ["/og-image.png"],
-      creator: "@andreinavrotskii",
+      creator: "@AndreiNavrotski",
     },
   };
 }
