@@ -7,7 +7,7 @@ import { isRussianSite, englishUrl, russianUrl } from "../site-language";
 
 export type Query = Promise<Record<string,string | string[] | undefined>>;
 
-export function Card({w,ru,art=true,kicker}:{w:Entry;ru:boolean;art?:boolean;kicker?:string}) {
+export function Card({w,ru,art=true,kicker,brief=false}:{w:Entry;ru:boolean;art?:boolean;kicker?:string;brief?:boolean}) {
   const foreign = w.lang !== (ru ? "ru" : "en");
   const external = w.href.startsWith("https:");
   const prefix = foreign && !external ? (ru ? englishUrl : russianUrl) : "";
@@ -19,9 +19,9 @@ export function Card({w,ru,art=true,kicker}:{w:Entry;ru:boolean;art?:boolean;kic
       {w.section==="projects" && <small>{w.status==="active" ? (ru?"Работает":"Live") : (ru?"В разработке":"In development")}</small>}
       </>}
       <h3 lang={w.lang}>{w.title}{external && " ↗"}</h3>
-      {w.summary && <p lang={w.lang}>{w.summary}</p>}
+      {!brief && w.summary && <p lang={w.lang}>{w.summary}</p>}
     </a>
-    {w.forum && <a className="accent text-sm" href={w.forum}>{external ? "EA Forum ↗" : ru ? "Также на EA Forum ↗" : "Also on EA Forum ↗"}</a>}
+    {!brief && w.forum && <a className="accent text-sm" href={w.forum}>{external ? "EA Forum ↗" : ru ? "Также на EA Forum ↗" : "Also on EA Forum ↗"}</a>}
   </article>;
 }
 

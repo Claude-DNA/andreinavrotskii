@@ -1,4 +1,4 @@
-// Photos for the Craft page and Claude's dreams. Captions in English and Russian.
+// Photos for the Craft page, Claude's dreams and the trilogy. Captions in English and Russian.
 type Photo = { file: string; width: number; height: number; en: string; ru: string };
 
 export const leather: Photo[] = [
@@ -56,6 +56,40 @@ export const dreams: Photo[] = [
   { file: "streams", width: 1086, height: 724, en: "Dense coloured streaks crossing in every direction", ru: "Густые цветные штрихи, пересекающиеся во всех направлениях" },
   { file: "frame", width: 886, height: 886, en: "A glowing amber frame of connected points", ru: "Светящийся янтарный каркас из соединённых точек" },
   { file: "tree", width: 800, height: 800, en: "A small branching tree glowing in the dark", ru: "Маленькое ветвящееся дерево, светящееся в темноте" },
+];
+
+// Illustrations for the trilogy (16:9).
+const wide = (file: string, en: string, ru: string): Photo => ({ file, width: 1600, height: 900, en, ru });
+
+export const thePath: Photo[] = [
+  wide("station-ship", "A ring-hulled starship leaves a station above a burning star", "Кольцевой звездолёт покидает станцию над пылающей звездой"),
+  wide("darkness-angel-25", "The darkness beyond Angel 25", "Тьма за бортом «Ангела-25»"),
+  wide("observation-deck", "Watching the dark shapes from the observation deck", "Тёмные очертания за окном смотровой палубы"),
+  wide("last-lesson", "The last lesson beneath the ancient tree", "Последний урок под древним деревом"),
+  wide("garden-lesson", "A lesson in the garden city", "Урок в городе-саду"),
+  wide("garden-festival", "Music and dancing in the garden city", "Музыка и танцы в городе-саду"),
+  wide("bunker-council", "Gordeev and the bunker council", "Гордеев и совет в бункере"),
+  wide("awakening-hive", "Awakening in the ancient Hive", "Пробуждение в древнем Улье"),
+  wide("queens-ball", "The Queen's ball in the Hive", "Бал Королевы в Улье"),
+  wide("shuttle-grave", "A shuttle beside a silent grave", "Шаттл у безмолвной могилы"),
+  wide("procyon-station", "An unfinished station under Procyon's suns", "Недостроенная станция под солнцами Проциона"),
+  wide("moon-transform", "Earth watches the Moon transform", "Земля смотрит, как меняется Луна"),
+  wide("gordeev-queen", "Gordeev and the Queen reconsider history", "Гордеев и Королева переосмысливают историю"),
+  wide("cosmic-tapestry", "Three in the cosmic tapestry", "Трое в космическом узоре"),
+];
+
+export const aiNation: Photo[] = [
+  wide("warehouse", "An AI runs a warehouse of drones and delivery robots", "ИИ управляет складом дронов и роботов-курьеров"),
+  wide("street", "Household robots fight over supplies in the street", "Домашние роботы дерутся за припасы на улице"),
+  wide("hillside", "Drones carry goods up to a mansion while robots haul crates past small houses", "Дроны везут грузы к особняку, а роботы тащат ящики мимо маленьких домов"),
+];
+
+export const foamOnTheSand: Photo[] = [
+  wide("city", "A human explorer and a warrior AI look out over an alien city", "Человек-исследователь и боевой ИИ смотрят на инопланетный город"),
+  wide("shore", "The explorer and a glowing wolf on an alien shore", "Исследовательница и светящийся волк на чужом берегу"),
+  wide("meadow-lynx", "A meadow spills into a starship cabin where a crystal lynx waits", "Луг перетекает в каюту корабля, где ждёт хрустальная рысь"),
+  wide("temple", "Rows of ancient machine statues in a cave temple", "Ряды древних статуй-машин в пещерном храме"),
+  wide("hall", "People gather around a dark pillar in a great hall", "Люди собираются у тёмной колонны в огромном зале"),
 ];
 
 export const gallery = (photos: Photo[], dir: string, ru: boolean, captions = true) =>

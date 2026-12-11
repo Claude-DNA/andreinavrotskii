@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 type Item = { src: string; width: number; height: number; alt: string; caption?: string };
 
-export default function Gallery({ items, label, ru = false }: { items: Item[]; label: string; ru?: boolean }) {
+export default function Gallery({ items, label, ru = false, wide = false }: { items: Item[]; label: string; ru?: boolean; wide?: boolean }) {
   const [open, setOpen] = useState<number | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const t = (en: string, rus: string) => (ru ? rus : en);
@@ -25,14 +25,14 @@ export default function Gallery({ items, label, ru = false }: { items: Item[]; l
 
   const current = open === null ? null : items[open];
   return <>
-    <ul aria-label={label} className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3">
+    <ul aria-label={label} className={"mt-6 grid gap-4 " + (wide ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2 md:grid-cols-3")}>
       {items.map((item, i) => (
         <li key={item.src}>
           <figure>
             <a href={item.src} className="block overflow-hidden rounded-lg"
               onClick={e => { e.preventDefault(); setOpen(i); }}>
               <img src={item.src} width={item.width} height={item.height} alt={item.alt} loading="lazy"
-                className="aspect-square w-full object-cover transition-transform duration-300 hover:scale-105" />
+                className={(wide ? "aspect-video" : "aspect-square") + " w-full object-cover transition-transform duration-300 hover:scale-105"} />
             </a>
             {item.caption && <figcaption className="mt-2 text-sm leading-snug text-warm-200/80">{item.caption}</figcaption>}
           </figure>

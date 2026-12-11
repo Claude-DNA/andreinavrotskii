@@ -50,7 +50,7 @@ export default function Home({russian:ru}:{russian:boolean}) {
     </section>
     <section>
       <h2>{ru?"Новое на сайте":"New on the site"}</h2>
-      <div className="shelf">{latest.map(w => <Card key={w.section+w.href} w={w} ru={ru} kicker={kick[w.section]}/>)}</div>
+      <div className="shelf">{latest.map(w => <Card key={w.section+w.href} w={w} ru={ru} kicker={kick[w.section]} brief/>)}</div>
     </section>
     <div className="reach">
       <a href="mailto:andreinavrotskii101@gmail.com">andreinavrotskii101@gmail.com</a>
