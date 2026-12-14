@@ -278,5 +278,25 @@
     "series": "moon",
     "date": "2026-12-10",
     "order": 4
+  },
+  {
+    "slug": "the-banality-of-evil",
+    "section": "writing",
+    "lang": "en",
+    "title": "The Banality of Evil",
+    "art": "/reading/the-banality-of-evil.webp",
+    "series": "moon",
+    "date": "2026-12-14",
+    "order": 5
+  },
+  {
+    "slug": "the-banality-of-evil",
+    "section": "writing",
+    "lang": "ru",
+    "title": "Банальность зла",
+    "art": "/reading/the-banality-of-evil.webp",
+    "series": "moon",
+    "date": "2026-12-14",
+    "order": 5
   }
-]
+]
