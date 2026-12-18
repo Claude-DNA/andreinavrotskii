@@ -127,7 +127,7 @@ export async function Essays({searchParams}:{searchParams:Query}) {
 
 export async function Learn() {
   const ru = await isRussianSite();
-  const learn = catalog(ru).filter(w=>w.section==="learn").sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  const learn = catalog(ru).filter(w=>w.section==="learn").sort((a,b)=>a.order-b.order);
   return <main className="folio">
     <ArticlesBack ru={ru}/>
     <h1 className="pt-8">{ru?"Познавательные статьи":"Educational articles"}</h1>

@@ -200,6 +200,24 @@
     "order": 0
   },
   {
+    "slug": "how-ai-learned-to-talk",
+    "section": "learn",
+    "lang": "en",
+    "title": "How Artificial Intelligence Learned to Talk: The Story of Transformers",
+    "art": "/reading/how-ai-learned-to-talk-en.webp",
+    "date": "2026-12-18",
+    "order": 1
+  },
+  {
+    "slug": "how-ai-learned-to-talk",
+    "section": "learn",
+    "lang": "ru",
+    "title": "Как искусственный интеллект научился разговаривать: история трансформеров",
+    "art": "/reading/how-ai-learned-to-talk-ru.webp",
+    "date": "2026-12-18",
+    "order": 1
+  },
+  {
     "slug": "another-day-at-the-office",
     "section": "writing",
     "lang": "en",
